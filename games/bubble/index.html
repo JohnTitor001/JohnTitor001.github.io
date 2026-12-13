@@ -258,6 +258,21 @@ const BUBBLE = (() => {
  function advanceBombs(r,dt){for(const b of r.bombs)b.fuse-=dt;}
  function tile(r,x,y){return x<0||y<0||x>=W||y>=H?1:r.tiles[key(x,y)];}
  function blastCells(r,b,tiles=r.tiles){const cells=[[b.x,b.y]];for(const[dx,dy]of DIRS)for(let n=1;n<=b.range;n++){const x=b.x+dx*n,y=b.y+dy*n;if(x<0||y<0||x>=W||y>=H||tiles[key(x,y)]===1)break;cells.push([x,y]);if(tiles[key(x,y)]===2)break;}return cells;}
+ // Grid-space capsules are shared by collision and the visible round-capped water.
+ // End caps stop at the terminal cell edge, including the crate impact cell.
+ const WAVE_RADIUS=21.5/60,WAVE_TIP=.5-WAVE_RADIUS;
+ function waveSegments(w){
+  const cells=new Set(w.cells.map(([x,y])=>key(x,y))),segments=[];
+  const has=(x,y)=>x>=0&&x<W&&y>=0&&y<H&&cells.has(key(x,y));
+  for(const[x,y]of w.cells){let connected=false;
+   for(const[dx,dy]of DIRS){const next=has(x+dx,y+dy);if(!next&&!has(x-dx,y-dy))continue;connected=true;const length=next?.5:WAVE_TIP;segments.push([x,y,x+dx*length,y+dy*length]);}
+   if(!connected){segments.push([x-WAVE_TIP,y,x+WAVE_TIP,y],[x,y-WAVE_TIP,x,y+WAVE_TIP]);}
+  }return segments;
+ }
+ function waterContains(segments,x,y){return segments.some(([ax,ay,bx,by])=>{
+  const dx=bx-ax,dy=by-ay,length=dx*dx+dy*dy,t=length?clamp(((x-ax)*dx+(y-ay)*dy)/length,0,1):0;
+  return (x-ax-t*dx)**2+(y-ay-t*dy)**2<=WAVE_RADIUS**2;
+ });}
  function bombAt(r,x,y){return r.bombs.find(b=>b.x===x&&b.y===y);}
  function passable(r,a,x,y){return x>=0&&y>=0&&x<W&&y<H&&(a.mount==='saucer'||(tile(r,x,y)===0&&!r.bombs.some(b=>b.x===x&&b.y===y&&!b.pass.includes(a.id))));}
  function fits(r,a,x,y){if(!Number.isFinite(x)||!Number.isFinite(y))return false;const rad=.28;
@@ -356,15 +371,15 @@ const BUBBLE = (() => {
   if(by>=0&&by!==a.id&&r.actors[by].team!==a.team)r.actors[by].kills++;
   r.events.push({type:'out',id:a.id,by,reason,x:a.x,y:a.y});
  }
- // Crates absorb their impact cell: destroy them below, but leave no lingering
- // water there. Every chain reaction uses the same pre-explosion board.
+ // Water reaches the first crate cell and stops there. Every chain reaction
+ // uses the same pre-explosion board, so newly broken crates still block this burst.
  function detonate(r){const due=r.bombs.filter(b=>b.fuse<=0);if(!due.length)return;const board=r.tiles.slice(),seen=new Set(),broken=new Set();
-  while(due.length){const b=due.shift();if(seen.has(b.id))continue;seen.add(b.id);const cells=blastCells(r,b,board),water=cells.filter(([x,y])=>board[key(x,y)]!==2);r.waves.push({id:b.id,owner:b.owner,cells:water,life:WAVE_ACTIVE+WAVE_FADE});r.events.push({type:'burst',x:b.x,y:b.y,id:b.owner});
+  while(due.length){const b=due.shift();if(seen.has(b.id))continue;seen.add(b.id);const cells=blastCells(r,b,board);r.waves.push({id:b.id,owner:b.owner,cells,life:WAVE_ACTIVE+WAVE_FADE});r.events.push({type:'burst',x:b.x,y:b.y,id:b.owner});
    for(const[x,y]of cells){const k=key(x,y);if(board[k]===2)broken.add(k);for(const other of r.bombs)if(other.x===x&&other.y===y&&!seen.has(other.id))due.push(other);r.items=r.items.filter(i=>i.spilled&&i.wait>0||i.x!==x||i.y!==y);}
   }
   r.bombs=r.bombs.filter(b=>!seen.has(b.id));for(const k of broken){r.tiles[k]=0;const x=k%W,y=Math.floor(k/W);r.events.push({type:'crate',x,y});if(r.drops[k])r.items.push({x,y,type:r.drops[k],wait:.6});r.drops[k]=null;}
  }
- function applyWaves(r){for(const a of r.actors){if(a.state!=='alive'||a.invuln>0)continue;const hit=r.waves.find(w=>waveActive(w)&&w.cells.some(([x,y])=>Math.abs(a.x-x)<.65&&Math.abs(a.y-y)<.65));if(hit){if(a.mount){const landed=changeMount(r,a,null);a.invuln=1;a.plan=null;if(landed)r.events.push({type:'dismount',id:a.id,x:a.x,y:a.y});continue;}a.state='trapped';a.trapped=TRAP_SECONDS;a.plan=null;a.trapAt=r.time;a.trapBy=hit.owner;r.events.push({type:'trap',id:a.id,x:a.x,y:a.y});}}}
+ function applyWaves(r){const active=r.waves.filter(waveActive).map(w=>({wave:w,segments:waveSegments(w)}));for(const a of r.actors){if(a.state!=='alive'||a.invuln>0)continue;const hit=active.find(w=>waterContains(w.segments,a.x,a.y))?.wave;if(hit){if(a.mount){const landed=changeMount(r,a,null);a.invuln=1;a.plan=null;if(landed)r.events.push({type:'dismount',id:a.id,x:a.x,y:a.y});continue;}a.state='trapped';a.trapped=TRAP_SECONDS;a.plan=null;a.trapAt=r.time;a.trapBy=hit.owner;r.events.push({type:'trap',id:a.id,x:a.x,y:a.y});}}}
  function contacts(r){const kills=[];for(const a of r.actors)if(a.state==='trapped'&&r.time-a.trapAt>.4){const hitter=r.actors.find(p=>p.id!==a.id&&p.state==='alive'&&Math.hypot(p.x-a.x,p.y-a.y)<.66);if(hitter)kills.push([a,hitter.id]);}for(const[a,id]of kills){if(a.team===r.actors[id].team){escape(r,a,'rescue');r.actors[id].rescues++;}else eliminate(r,a,id,'touch');}}
  function finish(r,result){r.status='finished';r.result=result;flushLoot(r);}
  // Shared deterministic ranking; empty online seats never enter the results.
@@ -419,7 +434,7 @@ const BUBBLE = (() => {
  }
  function pause(r){if(r.status!=='playing'&&r.status!=='countdown')return false;r.pausedFrom=r.status;r.status='paused';return true;}
  function resume(r){if(r.status==='paused'){r.status=r.pausedFrom;r.pausedFrom=null;}}
- return{W,H,DIRS,MAPS,ITEMS,CHARACTERS,DEFAULT_DROP_RATE,EVOLVE_LEVEL,WAVE_ACTIVE,WAVE_FADE,EVOLUTIONS,species,growth,waveActive,COLOR_NAMES,TRAP_SECONDS,BOOST_SECONDS,ATTRIBUTES,town,fountainState,fountainCells,terrainEffects,eliminate,standings,speed,capacity,range,give,create,step,place,move,fits,blastCells,detonate,applyWaves,contacts,danger,ai,outcome,pause,resume,tile};
+ return{W,H,DIRS,MAPS,ITEMS,CHARACTERS,DEFAULT_DROP_RATE,EVOLVE_LEVEL,WAVE_ACTIVE,WAVE_FADE,EVOLUTIONS,species,growth,waveActive,WAVE_RADIUS,waveSegments,waterContains,COLOR_NAMES,TRAP_SECONDS,BOOST_SECONDS,ATTRIBUTES,town,fountainState,fountainCells,terrainEffects,eliminate,standings,speed,capacity,range,give,create,step,place,move,fits,blastCells,detonate,applyWaves,contacts,danger,ai,outcome,pause,resume,tile};
 })();
 
 
@@ -428,8 +443,8 @@ const BUBBLE = (() => {
 <script id="bubble-online">
 'use strict';
 const BUBBLE_ONLINE=(()=>{
- const VERSION=11,MAX=4,copy=o=>JSON.parse(JSON.stringify(o)),int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b,num=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
- // Legacy color IDs stay in protocol v11 snapshots only; rendered identity derives from team.
+ const VERSION=12,MAX=4,copy=o=>JSON.parse(JSON.stringify(o)),int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b,num=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
+ // Legacy color IDs stay in snapshots for compatibility; rendered identity derives from team.
  const profile=p=>({name:String(p?.name||'泡泡玩家').replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,12)||'泡泡玩家',skin:int(p?.skin,0,3)?p.skin:0,color:int(p?.color,0,5)?p.color:0});
  const neutral=()=>({dir:-1,plant:0});
  const valid=m=>!!m&&typeof m==='object'&&m.game==='bubble'&&m.v===VERSION&&typeof m.t==='string';
@@ -1166,11 +1181,10 @@ const BUBBLE_ART=(()=>{
    round(c,37,-25,7,13,2,dark);poly(c,[[37,-25],[40,-28],[47,-28],[44,-25]],roof);
   }c.restore();
  }
- function waves(c,r,t){for(const w of r.waves){const set=new Set(w.cells.map(([x,y])=>y*15+x)),lines=[];c.save();c.globalAlpha=Math.min(1,w.life/.13);
+ function waves(c,r,t){for(const w of r.waves){c.save();c.globalAlpha=Math.min(1,w.life/.13);
   if(!BUBBLE.waveActive(w)){const fade=w.life/BUBBLE.WAVE_FADE,spread=(1-fade)*9;c.globalAlpha=fade*.48;for(const[x,y]of w.cells){const px=(x+.5)*S,py=(y+.5)*S;ellipse(c,px,py,17+spread,5+spread*.25,null,'#e5fbff',1.4);for(let n=0;n<3;n++)ellipse(c,px+(n-1)*(12+spread),py+(n%2?6:-5),2,1.6,'#b5eff5');}c.restore();continue;}
-  const has=(x,y)=>x>=0&&x<15&&y>=0&&y<13&&set.has(y*15+x);
-  for(const[x,y]of w.cells){const px=(x+.5)*S,py=(y+.5)*S;let connections=0;for(const[dx,dy]of BUBBLE.DIRS){const next=has(x+dx,y+dy),opposite=has(x-dx,y-dy);if(!next&&!opposite)continue;connections++;lines.push([[px,py],[px+dx*(next?31:17),py+dy*(next?31:17)]]);}if(!connections)lines.push([[px-8,py],[px+8,py]]);}
-  for(const[color,width]of [['#1478d6',43],['#40dcf8',37],['#a2f8ff',18]])for(const p of lines)line(c,p,color,width);
+  const lines=BUBBLE.waveSegments(w).map(([ax,ay,bx,by])=>[[(ax+.5)*S,(ay+.5)*S],[(bx+.5)*S,(by+.5)*S]]);
+  for(const[color,width]of [['#1478d6',BUBBLE.WAVE_RADIUS*2*S],['#40dcf8',37],['#a2f8ff',18]])for(const p of lines)line(c,p,color,width);
   for(const[x,y]of w.cells){const px=(x+.5)*S,py=(y+.5)*S;line(c,[[px-9,py-6],[px-3,py-9],[px+5,py-5],[px+11,py-7]],'#efffff',3);ellipse(c,px-9,py+9,2,3,'#e4ffff');}c.restore();}}
  function bomb(c,b,t,reduced){let x=(b.x+.5)*S,y=(b.y+.5)*SY;ellipse(c,x,y+17,23,7,'#144c693b');water(c,x,y-1,24+(reduced?0:Math.sin(t*(b.fuse<.65?19:6)+b.id)*1.3));poly(c,[[x-4,y+22],[x+4,y+22],[x+5,y+27],[x-5,y+27]],'#459deb','#1c539d',1);}
  // Fit the entire board with one cell size on both axes. SY only describes
