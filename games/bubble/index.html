@@ -158,7 +158,7 @@ body:not(.playing) .quiet-btn:hover{background:#ffffff20}body:not(.playing) .qui
  <section id="spectatorPanel" class="spectator-panel" hidden aria-label="观战状态"><span class="watch-kicker">SPECTATING</span><strong>你已出局 · 观战中</strong><span id="watchName" role="status"></span><button id="watchNext">切换玩家 <kbd>V</kbd></button><small>整局结束后显示排行榜</small></section>
  <section class="side-panel"><div class="side-title">道具能力 <span id="statPlayer">1P</span></div><div class="stats-row"><div class="stat stat-capacity"><span class="stat-icon" id="capacityIcon" aria-hidden="true"></span><b id="capacityStat">1</b><span>水泡</span></div><div class="stat stat-range"><span class="stat-icon" id="rangeIcon" aria-hidden="true"></span><b id="rangeStat">2</b><span>水柱</span></div><div class="stat stat-speed"><span class="stat-icon" id="speedIcon" aria-hidden="true"></span><b id="speedStat">3.2</b><span>速度</span></div></div><div class="equipment"><span class="mount-icon" id="mountIcon" aria-hidden="true"></span><div><strong id="equipment">坐骑：无</strong><small id="equipmentHint">拾取后自动乘坐</small></div></div><div class="evolution-panel" id="evolutionPanel"><div class="evolution-heading"><strong id="speciesName">进化</strong><small id="growthText">成长 0 / 6</small></div><div class="growth-track" role="progressbar" aria-label="属性成长进度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="growthBar"><span id="growthFill"></span></div><p class="evolution-note" id="evolutionNote">能力累计提升 6 级后自动进化</p></div></section>
  <section class="roster-panel"><div class="side-title">玩家 <span id="teamLabel">个人战</span></div><p id="teamLegend" class="evolution-note" hidden></p><div id="roster" class="roster"></div></section>
- <details class="controls-guide"><summary>操作 <span>⌄</span></summary><div class="control-line"><span>移动</span><kbd>↑ ← ↓ →</kbd></div><div class="control-line"><span>放水泡</span><kbd>Space</kbd></div><div class="control-line"><span>暂停</span><kbd>Esc</kbd></div><div class="tip-card">水泡数量、水柱长度与速度累计提升 6 级后自动进化。粗亮水柱有伤害，散开的淡色水花可安全通过。组队时黄色、蓝色光环与名牌表示阵营；“你在这里”和白色大箭头指向自己。增强道具拾取即生效，骑乘中不能换坐骑。小恐龙与人物同速；飞碟穿越障碍，但不能拾取任何道具。淘汰后，吃过的属性道具会散落，其他玩家可拾取。被困时，队友可碰触救援。<br><b>地形互动</b><br>紫色旋涡：走入后传送，危险出口不会传送。<br>绿色闪电：移速提升 30%，离开后持续 2 秒。<br>喷泉红框：1.8 秒预警后喷水，及时离开十字区域。<br>带金色描边和菱形的摆件可以炸开；没有描边的建筑和树木不可破坏。</div></details>
+ <details class="controls-guide"><summary>操作 <span>⌄</span></summary><div class="control-line"><span>移动</span><kbd>↑ ← ↓ →</kbd></div><div class="control-line"><span>放水泡</span><kbd>Space</kbd></div><div class="control-line"><span>暂停</span><kbd>Esc</kbd></div><div class="tip-card">水泡数量、水柱长度与速度累计提升 6 级后自动进化。粗亮水柱有伤害，散开的淡色水花可安全通过。组队时黄色、蓝色光环与昵称文字表示阵营；自己的昵称字号更大、文字描边更明显。增强道具拾取即生效，骑乘中不能换坐骑。小恐龙与人物同速；飞碟穿越障碍，但不能拾取任何道具。淘汰后，吃过的属性道具会散落，其他玩家可拾取。被困时，队友可碰触救援。<br><b>地形互动</b><br>紫色旋涡：走入后传送，危险出口不会传送。<br>绿色闪电：移速提升 30%，离开后持续 2 秒。<br>喷泉红框：1.8 秒预警后喷水，及时离开十字区域。<br>带黑色描边和菱形的摆件可以炸开；没有描边的建筑和树木不可破坏。</div></details>
 </aside></div></main>
 <div id="pauseDialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden><div class="dialog"><span class="eyebrow">PAUSE</span><h2 id="pauseTitle">对战暂停</h2><p id="pauseNote">比赛和倒计时已暂停。准备好了就继续！</p><button id="resumeBtn" class="start">继续对战 · Esc</button><button id="restartBtn" class="secondary">重新开始</button><button id="menuBtn" class="secondary">返回大厅</button></div></div>
 <div id="resultDialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden><div class="dialog result-dialog"><span class="eyebrow">Q BUBBLE · MATCH RESULTS</span><div id="resultArt" class="result-art">★</div><h2 id="resultTitle">对战胜利！</h2><p id="resultText"></p><div class="leaderboard-heading"><b>本局排行榜</b><span id="rankRule"></span></div><div class="ranking-head"><span>名次 / 玩家</span><span>淘汰</span><span>放泡</span><span>存活</span></div><ol id="leaderboard" class="leaderboard" aria-label="本局排行榜"></ol><div class="result-stats"><div><b id="resultKills">0</b><small>淘汰对手</small></div><div><b id="resultBubbles">0</b><small>放置水泡</small></div><div><b id="resultTime">0:00</b><small>对战时间</small></div></div><button id="againBtn" class="start">再来一局</button><button id="resultMenuBtn" class="secondary">返回大厅</button></div></div>
@@ -557,7 +557,7 @@ const BUBBLE_ART=(()=>{
  const O='#3f526c';
  const identityIndex=(a,mode)=>mode==='team'?(a.team===0?3:1):null;
  const identityTint=(a,mode)=>mode==='team'?(a.team===0?'#f5c542':'#368eff'):'#d7e4e7';
- const identityText=(a,mode)=>mode==='team'?(a.team===0?'#ffe082':'#a5dfff'):'#e7eff0';
+ const identityText=(a,mode)=>identityTint(a,mode);
  function shape(c,tag,attrs,fill,stroke,lw=1){c.svg.push('<'+tag+' '+attrs+' fill="'+(fill||'none')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="'+lw+'"':'')+' stroke-linecap="round" stroke-linejoin="round"/>');}
 
  function round(c,x,y,w,h,r,fill,stroke=null,lw=1){if(Array.isArray(c.svg))return shape(c,'rect',`x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"`,fill,stroke,lw);c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}}
@@ -1103,7 +1103,7 @@ const BUBBLE_ART=(()=>{
  }
  if(r.status==='countdown')for(const a of r.actors)if(a.state!=='dead'){const x=(a.x+.5)*S,y=(a.y+.5)*S;round(c,x-26,y-26,52,52,12,identityTint(a,r.mode)+'25',identityTint(a,r.mode),3);}
  }
- // A continuous two-tone contour marks destructible silhouettes in every theme.
+ // A simple black contour marks destructible silhouettes in every theme.
  // Draw behind the prop so its material, cracks and small details stay untouched.
  const breakableContours=[
    [['M',7,23],['C',1,16,6,4,17,4],['C',20,-1,25,-2,28,-2],['C',30,-9,40,-7,42,-3],['L',38,1],['C',42,2,43,5,44,8],['L',56,6],['L',56,39],['L',7,39],['Z']],
@@ -1113,8 +1113,7 @@ const BUBBLE_ART=(()=>{
  ];
  function breakableOutline(c,theme,variant){
   const path=theme===2?breakableContours[2][variant===0?0:1]:(breakableContours[theme]||breakableContours[0]);
-  contour(c,path,null,'#79562d',6.5);
-  contour(c,path,null,'#ffdf80',3.5);
+  contour(c,path,null,'#111111',3.2);
  }
  function breakable(c,r,x,y){const p=palette(r),v=(x*7+y*11+r.layout)%3;
   breakableOutline(c,r.theme,v);
@@ -1190,54 +1189,43 @@ const BUBBLE_ART=(()=>{
   if(f.kind==='evolve'){ellipse(c,0,12,28+progress*18,12+progress*7,null,'#ffeaae',3);for(let k=0;k<8;k++){const angle=k*Math.PI/4+(reduced?0:progress),xx=Math.cos(angle)*(28+progress*18),yy=-25+Math.sin(angle)*32;poly(c,[[xx,yy-5],[xx+2,yy-1],[xx+5,yy],[xx+2,yy+1],[xx,yy+5],[xx-2,yy+1],[xx-5,yy],[xx-2,yy-1]],'#fff2af');}}
   c.restore();}}
 
- // Screen-space labels remain readable as the arena scales. Paint them after
- // the world so crates, mounts and water effects cannot cover player identity.
+ // Rounded, outlined nicknames are painted above the world without label panels.
+ const nicknameFont=size=>'900 '+size+'px "YouYuan","幼圆","Arial Rounded MT Bold","Microsoft YaHei",sans-serif';
+ function nickname(c,label,x,y,size,tint,self=false){
+  c.save();c.globalAlpha=1;c.font=nicknameFont(size);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineCap='round';
+  c.strokeStyle='#18333d';c.lineWidth=self?6:3.4;c.strokeText(label,x,y);
+  if(self){c.strokeStyle='#fffdf2';c.lineWidth=3.4;c.strokeText(label,x,y);}
+  c.fillStyle=tint;c.fillText(label,x,y);c.restore();
+ }
  function playerLabels(c,r,v,width,height,localId,watchId){
   const tags=r.actors.filter(a=>a.state!=='dead'&&a.participated!==false).map(a=>{
-   const self=a.id===localId,watch=!self&&a.id===watchId;
-   const badge=watch?'观战':r.mode==='team'?(a.team===0?'黄队':'蓝队'):'';
-   const size=Math.max(11,Math.min(14,v.scale*14)),h=self?46:22;
-   c.font='800 '+size+'px "Microsoft YaHei",sans-serif';
+   const self=a.id===localId,size=self?Math.max(16,Math.min(19,v.scale*19)):Math.max(12,Math.min(14,v.scale*14)),h=size+8;
+   c.font=nicknameFont(size);
    const measure=s=>{const w=c.measureText(s)?.width;return Number.isFinite(w)?w:Array.from(s).reduce((n,ch)=>n+(ch.charCodeAt(0)>255?size:size*.6),0);};
-   const full=String(a.name||BUBBLE.species(a)),chars=Array.from(full),max=Math.min(108,width-76);
+   const full=String(a.name||BUBBLE.species(a)),chars=Array.from(full),max=Math.min(self?152:116,width-20);
    let label=full;while(chars.length>1&&measure(label)>max){chars.pop();label=chars.join('')+'…';}
-   const badgeW=badge?34:0,w=Math.max(self?128:46,measure(label)+16+badgeW),anchorX=v.x+(a.x+.5)*v.cellW;
-   const head=(a.evolved?79:a.skin===0?67:59)+(a.mount?11:0)+(a.state==='trapped'?7:0),bottom=self?16:0,top=a.state==='trapped'?12:0;
-   const targetY=Math.max(h+bottom+top+4,Math.min(height-6,v.y+(a.y+.5)*v.cellH-head*v.scale));
-   const y=Math.max(4+top,Math.min(height-h-bottom-6,targetY-h-bottom));
-   return{a,self,watch,badge,badgeW,size,h,w,label,anchorX,targetY,top,bottom,x:Math.max(5,Math.min(width-w-5,anchorX-w/2)),y};
+   const w=measure(label)+8,anchorX=v.x+(a.x+.5)*v.cellW;
+   const crown=a.evolved?79:a.skin===0?67:59,lift=a.mount==='owl'?25:a.mount==='turtle'?20:15;
+   const extent=Math.max(a.mount?(crown*.82+lift)*CHARACTER_SCALE:crown*CHARACTER_SCALE,a.state==='trapped'?66*CHARACTER_SCALE:0),top=a.state==='trapped'?17:0;
+   const y=Math.max(5+top,Math.min(height-h-5,v.y+(a.y+.5)*v.cellH-extent*v.scale-h-3));
+   return{a,self,size,h,w,label,top,x:Math.max(5,Math.min(width-w-5,anchorX-w/2)),y};
   }).sort((a,b)=>Number(b.self)-Number(a.self)||a.y-b.y||a.a.id-b.a.id);
   const placed=[];
   for(const tag of tags){
-   // Reserve the local player's natural position first; stack other labels around it.
-   const initial=tag.y,step=28;
-   const overlaps=y=>placed.some(o=>tag.x<o.x+o.w+6&&tag.x+tag.w+6>o.x&&y-tag.top<o.y+o.h+o.bottom+5&&y+tag.h+tag.bottom+5>o.y-o.top);
+   const initial=tag.y,step=26;
+   const overlaps=y=>placed.some(o=>tag.x<o.x+o.w+5&&tag.x+tag.w+5>o.x&&y-tag.top<o.y+o.h+5&&y+tag.h+5>o.y-o.top);
    if(overlaps(initial))for(let k=1;k<=tags.length*4;k++){
     const above=initial-k*step,below=initial+k*step;
-    if(above-tag.top>=4&&!overlaps(above)){tag.y=above;break;}
-    if(below+tag.h+tag.bottom+6<=height&&!overlaps(below)){tag.y=below;break;}
+    if(above-tag.top>=5&&!overlaps(above)){tag.y=above;break;}
+    if(below+tag.h+5<=height&&!overlaps(below)){tag.y=below;break;}
    }
    placed.push(tag);
   }
-  // Paint the local marker last and opaque, even when the player is invulnerable.
+  // Local name stays foremost and opaque during invulnerability; dead players have no label.
   tags.sort((a,b)=>Number(a.self)-Number(b.self));
-  for(const q of tags){const {a,x,y,w,h,size,label,badge,badgeW,self}=q,tint=identityTint(a,r.mode),labelY=self?y+24:y;
-   if(Math.abs(y+h+q.bottom-q.targetY)>12)line(c,[[q.anchorX,q.targetY],[x+w/2,y+h]],tint+'bb',1.4);
-   round(c,x,y+2,w,h,7,'#142d3c45');
-   if(self){
-    round(c,x-2,y-2,w+4,h+4,9,'#18333f','#ffffff',2.8);
-    round(c,x,y,w,h,7,'#173441',tint,2);
-    round(c,x+3,y+3,w-6,19,5,'#fffef3');
-    text(c,'你在这里',x+w/2,y+13,14,'#163440',900);
-   }else round(c,x,y,w,h,7,'#173441f0',tint,1.2);
-   if(badge){round(c,x+3,labelY+3,badgeW-3,16,4,tint);text(c,badge,x+badgeW/2+1,labelY+12,11,'#142f3e',900);}
-   text(c,label,x+badgeW+(w-badgeW)/2,labelY+12,size,identityText(a,r.mode));
-   if(self){
-    const arrowX=Math.max(x+13,Math.min(x+w-13,q.anchorX));
-    poly(c,[[arrowX-11,y+h+4],[arrowX+11,y+h+4],[arrowX,y+h+15]],'#fffef3','#173441',2.2);
-    poly(c,[[arrowX-6,y+h+5],[arrowX+6,y+h+5],[arrowX,y+h+11]],tint);
-   }
-   if(a.state==='trapped'){round(c,x+w-19,Math.max(2,y-12),22,16,6,'#fff7dc','#db9273',1);text(c,Math.ceil(a.trapped),x+w-8,Math.max(2,y-12)+8,11,'#ae4053');}
+  for(const {a,x,y,w,h,size,label,self}of tags){
+   nickname(c,label,x+w/2,y+h/2,size,identityText(a,r.mode),self);
+   if(a.state==='trapped')nickname(c,String(Math.ceil(a.trapped)),x+w-6,y-8,12,'#fff1bb');
   }
  }
 
@@ -1308,7 +1296,7 @@ const BUBBLE_ART=(()=>{
  function clearInput(){net.session?.clearInput();keys.clear();touch.clear();plants.fill(false);document.querySelectorAll('.dpad button').forEach(b=>b.classList.remove('active'));}
  function showNotice(text,life=2){$('notice').textContent=text;$('notice').hidden=false;noticeLife=life;}
  function start(){if(net.session)return;audioReady();round++;const r=BUBBLE.create({...prefs,seed:(Date.now()+round*977)>>>0});const seats=BUBBLE_ONLINE.roster([{...roomProfile(),team:prefs.team,ready:true},null,null,null],prefs.mode);r.actors.forEach((a,i)=>Object.assign(a,seats[i]));enterGame(r);}
- function enterGame(r){race=r;const theme=BUBBLE_ART.themes[r.theme];for(const[k,v]of Object.entries({'--town-bg':theme.turf,'--hud-edge':theme.edge,'--hud-paper':theme.paper,'--town-hud':theme.hud,'--town-low':theme.low}))document.body.style.setProperty(k,v);$('townTheme').textContent=theme.name+' · 随机街巷';clearInput();particles=[];clock=0;last=0;accumulator=0;handledResult=false;watchId=null;wasSpectating=false;$('menu').hidden=true;$('game').hidden=false;$('pauseDialog').hidden=$('resultDialog').hidden=$('roomDialog').hidden=true;$('pauseBtn').hidden=false;document.body.classList.add('playing');$('mapTitle').textContent=BUBBLE.MAPS[r.map].name;$('arenaLabel').textContent=online()?'ONLINE / '+net.session.players.filter(Boolean).length+' PLAYERS':'Q BUBBLE';$('modeTitle').textContent=(r.mode==='team'?'阵营对战 · 黄队 vs 蓝队':'自由混战 · 各自为战');$('teamLabel').textContent=r.mode==='team'?(localActor().team===0?'你在黄队':'你在蓝队'):'自由混战';$('teamLegend').hidden=r.mode!=='team';$('teamLegend').textContent='黄 / 蓝色表示阵营 · 大箭头指向你';$('restartBtn').hidden=online();$('pauseTitle').textContent=online()?'暂离一下':'对战暂停';$('pauseNote').textContent=online()?'联机对战仍在继续，暂离时角色停止移动。回来后可继续操作。':'比赛和倒计时已暂停。准备好了就继续！';$('resumeBtn').textContent=online()?'继续操作 · Esc':'继续对战 · Esc';$('menuBtn').textContent=$('resultMenuBtn').textContent=online()?'退出房间':'返回大厅';$('againBtn').textContent=online()?(net.session.role==='host'?'返回房间，再来一局':'等待房主返回房间'):'再来一局';$('againBtn').disabled=online()&&net.session.role!=='host';$('roster').replaceChildren();
+ function enterGame(r){race=r;const theme=BUBBLE_ART.themes[r.theme];for(const[k,v]of Object.entries({'--town-bg':theme.turf,'--hud-edge':theme.edge,'--hud-paper':theme.paper,'--town-hud':theme.hud,'--town-low':theme.low}))document.body.style.setProperty(k,v);$('townTheme').textContent=theme.name+' · 随机街巷';clearInput();particles=[];clock=0;last=0;accumulator=0;handledResult=false;watchId=null;wasSpectating=false;$('menu').hidden=true;$('game').hidden=false;$('pauseDialog').hidden=$('resultDialog').hidden=$('roomDialog').hidden=true;$('pauseBtn').hidden=false;document.body.classList.add('playing');$('mapTitle').textContent=BUBBLE.MAPS[r.map].name;$('arenaLabel').textContent=online()?'ONLINE / '+net.session.players.filter(Boolean).length+' PLAYERS':'Q BUBBLE';$('modeTitle').textContent=(r.mode==='team'?'阵营对战 · 黄队 vs 蓝队':'自由混战 · 各自为战');$('teamLabel').textContent=r.mode==='team'?(localActor().team===0?'你在黄队':'你在蓝队'):'自由混战';$('teamLegend').hidden=r.mode!=='team';$('teamLegend').textContent='黄 / 蓝色表示阵营 · 大号昵称是你';$('restartBtn').hidden=online();$('pauseTitle').textContent=online()?'暂离一下':'对战暂停';$('pauseNote').textContent=online()?'联机对战仍在继续，暂离时角色停止移动。回来后可继续操作。':'比赛和倒计时已暂停。准备好了就继续！';$('resumeBtn').textContent=online()?'继续操作 · Esc':'继续对战 · Esc';$('menuBtn').textContent=$('resultMenuBtn').textContent=online()?'退出房间':'返回大厅';$('againBtn').textContent=online()?(net.session.role==='host'?'返回房间，再来一局':'等待房主返回房间'):'再来一局';$('againBtn').disabled=online()&&net.session.role!=='host';$('roster').replaceChildren();
   for(const a of r.actors){const row=document.createElement('div');row.className='player-row'+(a.id===localId()?' you':'');row.id='player'+a.id;if(r.mode==='team'){row.style.borderLeft='4px solid '+(a.team===0?'#f5c542':'#368eff');}const avatar=document.createElement('span');avatar.className='avatar';avatar.id='rosterAvatar'+a.id;avatar.innerHTML=portraitFor(a,r.mode);const info=document.createElement('div'),label=document.createElement('strong'),state=document.createElement('small');label.textContent=(a.id===localId()?'你 · ':'')+a.name;state.id='state'+a.id;state.textContent='整装待发';if(r.mode==='team'){label.style.color=a.team===0?'#795617':'#246291';}if(r.mode==='team')label.textContent=(a.team===0?'黄队 · ':'蓝队 · ')+(a.id===localId()?'你 · ':'')+a.name;info.append(label,state);row.append(avatar,info);$('roster').append(row);}
   showNotice('方向键移动 · 空格放泡 · 能力提升 6 级自动进化',4.2);resizeArena();updateHUD();BUBBLE_ART.draw(ctx,race,0,[],motion.matches,null,localId());$('pauseBtn').focus({preventScroll:true});
  }
