@@ -113,7 +113,134 @@ body:not(.playing) .quiet-btn:hover{background:#ffffff20}body:not(.playing) .qui
 
 /* A single room, from solo AI play to a full party. */
 .unified-room .mode-options{grid-template-columns:1fr 1fr}.unified-room .option{min-height:68px}.unified-room .section-heading{margin-bottom:12px}.unified-room .seats-heading{margin-top:18px;margin-bottom:10px}.unified-room .room-seats{gap:8px}.unified-room .room-seat{min-height:64px;padding:8px}.unified-room .room-seat.ai{background:#eff2e6;border-style:dashed}.unified-room .room-seat.yellow-team{border-left:4px solid #d9ac38}.unified-room .room-seat.blue-team{border-left:4px solid #429ec9}.team-chooser{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:#365b50}.team-chooser>div{display:flex;gap:6px}.team-chooser button{min-width:62px;min-height:35px;border:1px solid #bdd0bc;border-radius:8px;background:#fafbf0;font:inherit;font-size:13px;font-weight:700}.team-chooser [data-team="0"][aria-pressed=true]{background:#ffe298;border-color:#b89435;color:#715418}.team-chooser [data-team="1"][aria-pressed=true]{background:#b6e9f7;border-color:#4797b5;color:#265b72}.team-chooser small{font-size:11px;color:#718679;margin-left:auto}.unified-room .room-ready-hint{margin:9px 0 12px}.unified-room .local-settings{margin-top:4px}.unified-room .start{margin-top:12px}.unified-room .friend-actions{margin-top:18px}.unified-room .friend-actions button{min-height:56px}.unified-room .room-invitation{margin-top:12px;padding:12px}.unified-room .room-invitation strong{font-size:25px}.unified-room .room-status{margin:10px 0 0}.town-room-info{display:flex;align-items:center;gap:10px;border-top:1px solid #dce4cd;padding-top:12px;font-size:12px;color:#718373}.town-room-info b{font-size:14px;color:#416653}.unified-room .room-rule{margin-top:10px}.unified-room .room-rule b{font-size:13px}.unified-room .room-rule span{font-size:11px}@media(max-width:640px){.team-chooser{flex-wrap:wrap}.team-chooser small{width:100%;margin:0}.unified-room .seat-state{display:block;font-size:10px}.unified-room .seat-info strong{font-size:12px}.unified-room .seat-avatar{width:30px}.town-room-info{font-size:11px;gap:7px}}
-</style></head><body>
+/* 图标化：实体键帽、方向键图例、操作面板小图标 */
+kbd{display:inline-block;min-width:1.5em;padding:1px 5px;border-radius:5px;border:1px solid #a2b9a4;border-bottom-width:2.5px;background:linear-gradient(#fff,#e6eed9);color:#33524a;font:700 10px/1.55 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:.4px;text-align:center;vertical-align:middle}
+.key-legend{display:inline-flex;align-items:center;gap:4px}
+.keypad{display:inline-grid;grid-template-columns:repeat(3,13px);grid-template-rows:repeat(2,13px);gap:1.5px;margin-right:2px}
+.keypad b{display:flex;align-items:center;justify-content:center;font:700 9px/1 "Microsoft YaHei",sans-serif;color:#3d5a4c;background:linear-gradient(#fff,#e0e8d5);border:1px solid #a3bba6;border-bottom-width:2px;border-radius:3.5px}
+.key-wide{display:inline-flex;align-items:center;justify-content:center;height:13px;padding:0 8px;font:700 8px/1 "Microsoft YaHei",sans-serif;letter-spacing:1.2px;color:#3d5a4c;background:linear-gradient(#fff,#e0e8d5);border:1px solid #a3bba6;border-bottom-width:2px;border-radius:3.5px}
+.kl-label{opacity:.82}
+.control-line .cg-ico{width:15px;height:15px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;background:#eef4e4}
+.control-line .cg-ico svg{width:13px;height:13px}
+.cg-name{flex:1;margin-left:5px;letter-spacing:.5px}
+.controls-guide summary .cg-ico{width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;margin-right:3px}
+.controls-guide summary .cg-ico svg{width:14px;height:14px}/* ===== UI v2：大厅层次 + 对局 HUD 信息层级 ===== */
+#menu.lobby{gap:26px;align-items:start}
+#menu .avatar-card{position:sticky;top:14px;border-radius:18px;background:linear-gradient(180deg,#fff,#fbfdf7);border:1px solid #e1e8d7;box-shadow:0 22px 46px -28px #0e332b}
+#menu .card-heading strong{font-size:15px;letter-spacing:.4px}
+#menu .avatar-stage{height:238px;margin:6px -6px 14px;background:radial-gradient(circle at 50% 56%,#eff9e9 0,#eff9e9 52%,transparent 53%)}
+#menu .characters{gap:9px}
+#menu .character{min-height:52px;border-radius:12px;background:#f6faf1;border:1px solid #dee8d5;font-size:13px;gap:8px;transition:transform .12s,box-shadow .12s,background .12s}
+#menu .character:hover{transform:translateY(-1px);background:#fbfdf6}
+#menu .character[aria-pressed=true]{border:2px solid #3f7d63;background:linear-gradient(#f0fbf3,#ddf1e4);color:#22604a;box-shadow:0 3px 0 #bfdcc9,0 0 0 3px #eff8ec;padding:5px 7px}
+#menu .text-input{border-radius:11px;background:#fbfdf8;border-color:#dde6d4;padding:12px 13px}
+#menu .character-note{margin:12px 0 0;color:#7d8f7c}
+#menu .quick-facts{grid-column:1/-1;display:grid;gap:7px;margin:14px 0 0;padding:12px 13px;border-radius:14px;background:#f4f9ed;border:1px solid #e2ebd9}
+.quick-facts div{display:flex;align-items:center;gap:9px;font-size:11.5px;color:#4a6656;line-height:1.5}
+.quick-facts i{width:24px;height:24px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;background:#e8f2df}
+.quick-facts i svg{width:15px;height:15px}
+.quick-facts b{font-weight:800;color:#2f5b4a;margin-right:2px}
+#menu .mode-options{gap:10px}
+#menu .option{min-height:76px;border-radius:13px;padding:12px 13px;background:#f8faf5;border:1px solid #dfe7d6}
+#menu .option[aria-pressed=true]{border:2px solid #3f7d63;background:linear-gradient(#f4fbf6,#e4f3e9);padding:11px 12px;box-shadow:0 5px 0 -2px #cfe0d2}
+#menu .option strong{font-size:14px;margin:5px 0 4px}
+#menu .option small{font-size:10.5px;line-height:1.5;color:#7d8f7d}
+#menu .option[aria-pressed=true] strong{color:#22604a}
+#menu .local-settings{grid-template-columns:1fr;gap:10px;margin-top:14px}
+#menu .difficulty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#menu .difficulty button{min-height:40px;border-radius:11px;font-size:13px;font-weight:700;white-space:nowrap;background:#f7faf3;border:1px solid #dde6d4;color:#4b6a58}
+#menu .difficulty button[aria-pressed=true]{background:#3f7d63;border-color:#356a53;color:#fff;box-shadow:0 3px 0 #2b5743}
+#menu .difficulty button:hover:not([aria-pressed=true]){background:#eff6ea}
+#menu .town-room-info{gap:9px;flex-wrap:wrap;border-top:1px dashed #dbe5d0;padding-top:12px;margin-top:14px}
+#menu .town-room-info b{font-size:15px}
+.fact-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.fact-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#f2f7ea;border:1px solid #dee8d3;font-size:11px;color:#4e6b56;white-space:nowrap}
+.fact-chip i{width:13px;height:13px;display:inline-flex}
+.fact-chip i svg{width:13px;height:13px}
+#startBtn{min-height:60px;margin-top:15px;border-radius:16px;background:linear-gradient(#ffd978,#ffbe4a);border:1px solid #d99a2c;color:#4a3410;font-size:17px;letter-spacing:.5px;box-shadow:0 6px 0 #cd952f,0 20px 34px -20px #ffc451}
+#startBtn:hover{background:linear-gradient(#ffe08f,#ffc75c);transform:translateY(-1px)}
+#startBtn:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #cd952f}
+#startBtn>span:last-child{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff8e2;color:#8a6216;font-size:15px;font-weight:800}
+#menu .menu-bottom{border-top:1px dashed #dbe5d0;margin-top:12px}
+#menu .start{min-height:56px;border-radius:15px;background:linear-gradient(#ffd978,#ffbe4a);border:1px solid #d99a2c;color:#4a3410;font-size:15px;box-shadow:0 5px 0 #cd952f}
+.game-top{padding:12px 12px 11px}
+.game-top .eyebrow{letter-spacing:.18em}
+.top-map{min-width:0}
+.top-map h2{margin:7px 0 3px;font-size:22px;letter-spacing:.5px}
+.game-top .town-theme{font-size:11px;margin:0}
+.game-top .round-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-top:11px;padding-top:10px;border-top:1px dashed #c9d8c0}
+.clock{display:flex;flex-direction:column;gap:3px}
+.clock-label{font:700 9px/1 "Microsoft YaHei";letter-spacing:.22em;color:#7d9781}
+.clock b{font:800 30px/1 Consolas,monospace;letter-spacing:1.5px;color:#1d4a41}
+.alive-count{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:11px;background:#eaf3e3;border:1px solid #cfdec5}
+.alive-label{font-size:9px;letter-spacing:.18em;color:#7d9781}
+.alive-count b{font:800 19px/1 Consolas,monospace;color:#2b6a4d}
+.side-title{font-size:12px;letter-spacing:.06em}
+.stats-row{gap:8px}
+.stat{border-radius:13px;padding:9px 0 8px;border-bottom-width:3px}
+.stat b{font-size:24px;line-height:1.1}
+.stat span:last-child{font-size:10.5px;letter-spacing:.1em;opacity:.8}
+.stat-icon{width:40px;height:40px}
+.equipment{margin-top:12px;padding:9px 4px;border-top:1px dashed #c9d8c0}
+.equipment strong{font-size:12px}
+.equipment small{font-size:10px;color:#7a8f7d}
+.mount-icon{width:42px;height:42px;border-radius:12px}
+.evolution-panel{margin-top:12px;padding-top:11px;border-top:1px dashed #c9d8c0}
+.growth-track{position:relative;height:11px;border-radius:99px;background:#e7efdf;border:1px solid #d3e0c9;overflow:hidden}
+.growth-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7fc9a2,#41a077);transition:width .25s}
+.growth-track:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(16.6667% - 1.5px),#ffffffcc calc(16.6667% - 1.5px) 16.6667%)}
+.roster{gap:7px}
+.player-row{min-height:52px;padding:6px 8px;border-radius:12px}
+.player-row strong{font-size:12px}
+.player-row small{font-size:10px}
+@media(max-height:820px) and (min-width:601px){.clock b{font-size:25px}.stat b{font-size:21px}.stat-icon{width:34px;height:34px}.top-map h2{font-size:19px}}
+@media(max-width:680px){#menu .avatar-stage{height:168px;background:radial-gradient(circle at 50% 58%,#eff9e9 0,#eff9e9 46%,transparent 47%)}}`n@media(max-width:640px){#menu .avatar-card{position:static}.clock b{font-size:22px}.stat b{font-size:18px}.stat-icon{width:30px;height:30px}.quick-facts{display:none}}/* ===== 对局 HUD v3：轻量化，去卡片感 ===== */
+.right-sidebar{gap:9px}
+.game-top,.side-panel,.roster-panel{border:1px solid #d8e4ce;border-radius:14px;background:#fdfef9;box-shadow:none;padding:10px 12px}
+.game-top{padding:9px 12px 10px}
+.hud-tags{display:flex;align-items:center;gap:6px}
+.game-top .eyebrow{border:0;background:#edf4e5;color:#5a7a62;font-size:9px;letter-spacing:.1em;padding:2px 7px;border-radius:99px}
+.hud-you{font-size:9px;letter-spacing:.1em;padding:2px 8px;border-radius:99px;background:#3f7d63;color:#fff;font-weight:700}
+.top-map h2{font-size:17px;margin:6px 0 1px;letter-spacing:.4px}
+.game-top .town-theme{font-size:10px;margin:0;color:#7d9781}
+.game-top .round-info{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed #dfe8d6}
+.clock b{font:800 24px/1 Consolas,monospace;letter-spacing:1px;color:#1f4a41}
+.alive-count{display:inline-flex;align-items:center;gap:5px;background:#eef4e6;border:0;border-radius:99px;padding:4px 9px}
+.alive-count b{font:800 14px/1 Consolas,monospace;color:#2b6a4d}
+.alive-count i{font:700 8.5px/1 "Microsoft YaHei";letter-spacing:.16em;color:#7d9781;font-style:normal}
+.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.stat{flex-direction:row;align-items:center;justify-content:center;gap:6px;border:0;background:none;border-radius:0;padding:3px 0}
+.stat+.stat{border-left:1px dashed #dfe8d6}
+.stat-icon{width:26px;height:26px}
+.stat-body{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+.stat b{font:800 19px/1 Consolas,monospace;font-variant-numeric:tabular-nums;color:#2c5b50}
+.stat i{font:700 9px/1.2 "Microsoft YaHei";font-style:normal;letter-spacing:.06em;color:#7d9781}
+.equipment{display:flex;align-items:center;gap:9px;margin-top:9px;padding:9px 0 0;border-top:1px dashed #dfe8d6}
+.mount-icon{width:30px;height:30px;border-radius:9px;background:#f1f6e9}
+.equip-body{flex:1;min-width:0}
+.growth-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.growth-head strong{font-size:11.5px;color:#2f5b4a}
+.growth-head small{font-size:9px;color:#7d9781}
+.growth-track{position:relative;height:6px;margin-top:5px;border:0;background:#e9f0e1;border-radius:99px;overflow:hidden}
+.growth-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fd0ab,#3f9b74);transition:width .25s}
+.growth-track:after{display:none}
+.evolution-panel{margin:0;padding:0;border:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.roster-panel{padding:9px 12px 10px}
+.side-title{font-size:10px;color:#7d9781;letter-spacing:.12em;margin-bottom:6px}
+.roster{gap:4px}
+.player-row{min-height:40px;padding:4px 7px;gap:7px;border-radius:9px;background:#f5f9ef;border-color:#e2ebd9}
+.player-row .avatar{width:22px;height:28px}
+.player-row strong{font-size:11px}
+.player-row small{font-size:9px;margin-top:2px;color:#7b9080}
+.player-row.you{background:#e6f3e9;border-color:#b9dcc7;box-shadow:inset 2px 0 #3f9b74}
+@media(max-width:600px){.game-top,.side-panel,.roster-panel{padding:7px}.stat{gap:3px}.stat-icon{width:20px;height:20px}.stat b{font-size:15px}.stat i{font-size:8px}.clock b{font-size:19px}.top-map h2{font-size:15px}}/* 能力条改为窄栏友好的一行一条 */
+.stats-row{display:grid;grid-template-columns:1fr;gap:1px}
+.stat{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:3px 0;border:0;background:none;border-radius:0}
+.stat+.stat{border:0}
+.stat .stat-icon{width:20px;height:20px;order:-1}
+.stat i{flex:1;text-align:left;font:700 10px/1 "Microsoft YaHei";letter-spacing:.1em;color:#6f8674}
+.stat b{font:800 15px/1 Consolas,monospace;font-variant-numeric:tabular-nums;color:#245549}</style></head><body>
 <header><a id="hubLink" class="hub" href="JohnTitor001.github.io/index.html"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6M8 12h12"/></svg><span>游戏库</span></a><span class="divider"></span><a class="brand" href="#" id="brandHome"><span class="brand-icon"></span>Q泡堂<small>Q BUBBLE<br>ARENA</small></a><div class="top-actions"><button id="soundBtn" class="quiet-btn" aria-pressed="false" aria-label="开启音效 M"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8q5 4 0 8"/></svg><span id="soundLabel" class="btn-text">音效关闭</span><kbd>M</kbd></button><button id="pauseBtn" class="quiet-btn" hidden><span>暂停</span><kbd>Esc</kbd></button></div></header>
 <p id="fatal" class="fatal" hidden>画布无法启动，请换用支持 Canvas 的浏览器。</p>
 <main id="menu" class="lobby-shell lobby">
@@ -124,6 +251,11 @@ body:not(.playing) .quiet-btn:hover{background:#ffffff20}body:not(.playing) .qui
   <div class="profile-field name-field"><label class="customize-label" for="playerName">你的昵称<span>PLAYER</span></label><input id="playerName" class="text-input" maxlength="12" autocomplete="nickname" placeholder="给自己取个名字"></div>
   <div class="profile-field"><div class="customize-label">角色造型</div><div id="characters" class="characters"></div></div>
   <p id="characterStats" class="character-note">四种角色能力相同，高亮颜色由阵营决定。</p>
+  <div class="quick-facts" aria-label="对局速览">
+   <div><i aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8.4" r="6" fill="none" stroke="#4d7f63" stroke-width="1.6"/><path d="M8 4.6V8.6l2.6 1.6" fill="none" stroke="#4d7f63" stroke-width="1.6" stroke-linecap="round"/></svg></i><span><b>3 分钟</b> 一局定胜负</span></div>
+   <div><i aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1.2" fill="#8ec39a"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="#8ec39a"/><rect x="2" y="9" width="5" height="5" rx="1.2" fill="#8ec39a"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="#8ec39a"/></svg></i><span><b>6 种街区</b> 每局随机生成</span></div>
+   <div><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.7 4.6 4.8 1.8-4.8 1.8L8 14.5l-1.7-4.8L1.5 7.9l4.8-1.8z" fill="#e0b45a"/></svg></i><span><b>掉落均衡</b> 木箱里出道具</span></div>
+  </div>
  </section>
   <div class="menu-main">
  <section id="roomPanel" class="room-panel unified-room">
@@ -136,9 +268,9 @@ body:not(.playing) .quiet-btn:hover{background:#ffffff20}body:not(.playing) .qui
   <div class="section-heading seats-heading"><h3>房间成员</h3><span id="roomCount">1 位玩家 · 3 位 AI</span></div><div id="roomSeats" class="room-seats"></div>
   <p class="room-ready-hint" id="roomRosterHint">朋友加入后替换 AI；无需凑满四人。</p>
   <div class="local-settings"><div class="difficulty-setting"><div class="customize-label" id="difficultyTitle">AI 难度</div><div id="difficulty" class="difficulty"><button data-diff="0" aria-pressed="false">轻松</button><button data-diff="1" aria-pressed="true">标准</button><button data-diff="2" aria-pressed="false">挑战</button></div></div>
-   <div class="drop-setting"><div class="drop-heading"><label for="roomDropRate">道具掉落率</label><span id="roomDropHint">房主设置</span></div><div class="drop-control"><span>0</span><input id="roomDropRate" type="range" min="0" max="100" step="1" value="52" aria-describedby="roomDropDescription"><span>100</span><output id="roomDropRateValue" for="roomDropRate">52%</output></div></div>
-  </div><p id="roomDropDescription" class="settings-note">属性和坐骑；不影响淘汰后的道具散落。</p>
-  <div class="town-room-info"><b id="roomMapName">小镇</b><span>3 分钟 · 街巷、出生点和主题随机</span></div>
+   
+  </div>
+  <div class="town-room-info"><b id="roomMapName">小镇</b><div class="fact-chips"><span class="fact-chip"><i aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8.4" r="5.6" fill="none" stroke="#5c7f63" stroke-width="1.5"/><path d="M8 5V8.4l2.4 1.5" fill="none" stroke="#5c7f63" stroke-width="1.5" stroke-linecap="round"/></svg></i>3 分钟</span><span class="fact-chip" title="十字 / 四街 / 斜角 / 中央广场 / 双桥 / 四角"><i aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1" fill="#8ec39a"/><rect x="9" y="2" width="5" height="5" rx="1" fill="#8ec39a"/><rect x="2" y="9" width="5" height="5" rx="1" fill="#8ec39a"/><rect x="9" y="9" width="5" height="5" rx="1" fill="#8ec39a"/></svg></i>6 种街区</span><span class="fact-chip"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2l1.5 4 4.4 1.6-4.4 1.6L8 13.2 6.5 9.2 2 7.6 6.5 6z" fill="#dfb45c"/></svg></i>掉落均衡</span></div></div>
   <div id="roomRule" class="room-rule"><b id="roomRuleTitle">自由混战 · 最后存活者获胜</b><span id="roomRuleHint">空位由 AI 补齐，每位玩家各自为战。</span></div>
   <button id="startBtn" class="start"><span id="startLabel">开始对战 · AI 已就位</span><span aria-hidden="true">↗</span></button>
   <button id="roomStartBtn" class="start" hidden>开始对战</button><button id="roomReadyBtn" class="start" hidden>准备好了</button><p id="roomReadyHint" class="room-ready-hint">一个人也能开局，空位由 AI 补齐。</p>
@@ -152,13 +284,13 @@ body:not(.playing) .quiet-btn:hover{background:#ffffff20}body:not(.playing) .qui
 </main>
 <div id="roomDialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="joinTitle" hidden><div class="dialog join-dialog"><span class="section-kicker">JOIN THE PARTY</span><h2 id="joinTitle">加入好友房间</h2><p>让朋友点击“邀请好友”，把邀请码告诉你。</p><label for="roomCodeIn" class="input-label">6 位房间邀请码</label><input id="roomCodeIn" class="text-input code-input" maxlength="6" autocomplete="off" spellcheck="false" placeholder="ABCDEF"><p id="joinStatus" class="room-status" role="status"></p><button id="connectRoomBtn" class="start">加入房间 →</button><button id="roomCancelBtn" class="secondary">返回菜单</button></div></div>
 <main id="game" class="game" hidden><div class="play-layout">
-<section class="arena-column" aria-label="泡泡对战场"><div class="arena-frame"><canvas id="arena" width="948" height="740" role="img" aria-label="2.5D 玩具街区水泡对战地图，方向键移动，空格放水泡，道具拾取即生效"></canvas><div id="announcer" aria-live="polite"></div></div><div class="arena-caption"><span><kbd>↑ ← ↓ →</kbd> 移动　<kbd>Space</kbd> 放水泡</span><span id="arenaLabel">Q BUBBLE</span><div id="notice" role="status" hidden></div></div><div id="mobileControls"><div class="dpad"><button data-dir="0" aria-label="向上 ↑">↑</button><button data-dir="3" aria-label="向左 ←">←</button><button data-dir="2" aria-label="向下 ↓">↓</button><button data-dir="1" aria-label="向右 →">→</button></div><button id="touchBubble" class="bubble-button">放水泡<small>SPACE / 点按</small></button></div></section>
+<section class="arena-column" aria-label="泡泡对战场"><div class="arena-frame"><canvas id="arena" width="948" height="740" role="img" aria-label="2.5D 玩具街区水泡对战地图，方向键移动，空格放水泡，道具拾取即生效"></canvas><div id="announcer" aria-live="polite"></div></div><div class="arena-caption"><span class="key-legend" aria-label="方向键移动，空格放水泡"><i class="keypad" aria-hidden="true"><b style="grid-area:1/2">↑</b><b style="grid-area:2/1">←</b><b style="grid-area:2/2">↓</b><b style="grid-area:2/3">→</b></i><span class="kl-label">移动</span><b class="key-wide" aria-hidden="true">SPACE</b><span class="kl-label">放泡</span></span><span id="arenaLabel">Q BUBBLE</span><div id="notice" role="status" hidden></div></div><div id="mobileControls"><div class="dpad"><button data-dir="0" aria-label="向上 ↑">↑</button><button data-dir="3" aria-label="向左 ←">←</button><button data-dir="2" aria-label="向下 ↓">↓</button><button data-dir="1" aria-label="向右 →">→</button></div><button id="touchBubble" class="bubble-button">放水泡<small>SPACE / 点按</small></button></div></section>
 <aside class="right-sidebar" aria-label="对局信息">
- <div class="game-top"><span id="modeTitle" class="eyebrow">个人对战</span><h2 id="mapTitle">小镇</h2><p id="townTheme" class="town-theme"></p><div class="town-legend" aria-label="地图互动"><span title="走入旋涡传送到另一端，出口危险时不传送"><i class="portal-dot"></i>传送</span><span title="移速提升 30%，离开闪电地砖后持续 2 秒"><i class="boost-dot"></i>加速</span><span title="喷泉先亮红框，预警后喷水"><i class="fountain-dot"></i>喷泉</span></div><div class="round-info"><div class="alive-count">存活 <b id="aliveCount">4</b></div><div class="clock"><span id="timer">03:00</span></div></div></div>
+ <div class="game-top"><div class="hud-tags"><span id="modeTitle" class="eyebrow">个人对战</span><span id="statPlayer" class="hud-you">你</span></div><div class="top-map"><h2 id="mapTitle">小镇</h2><p id="townTheme" class="town-theme"></p></div><div class="round-info"><span class="clock"><b id="timer">03:00</b></span><span class="alive-count"><i>存活</i><b id="aliveCount">4</b></span></div></div>
  <section id="spectatorPanel" class="spectator-panel" hidden aria-label="观战状态"><span class="watch-kicker">SPECTATING</span><strong>你已出局 · 观战中</strong><span id="watchName" role="status"></span><button id="watchNext">切换玩家 <kbd>V</kbd></button><small>整局结束后显示排行榜</small></section>
- <section class="side-panel"><div class="side-title">道具能力 <span id="statPlayer">1P</span></div><div class="stats-row"><div class="stat stat-capacity"><span class="stat-icon" id="capacityIcon" aria-hidden="true"></span><b id="capacityStat">1</b><span>水泡</span></div><div class="stat stat-range"><span class="stat-icon" id="rangeIcon" aria-hidden="true"></span><b id="rangeStat">2</b><span>水柱</span></div><div class="stat stat-speed"><span class="stat-icon" id="speedIcon" aria-hidden="true"></span><b id="speedStat">3.2</b><span>速度</span></div></div><div class="equipment"><span class="mount-icon" id="mountIcon" aria-hidden="true"></span><div><strong id="equipment">坐骑：无</strong><small id="equipmentHint">拾取后自动乘坐</small></div></div><div class="evolution-panel" id="evolutionPanel"><div class="evolution-heading"><strong id="speciesName">进化</strong><small id="growthText">成长 0 / 6</small></div><div class="growth-track" role="progressbar" aria-label="属性成长进度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="growthBar"><span id="growthFill"></span></div><p class="evolution-note" id="evolutionNote">能力累计提升 6 级后自动进化</p></div></section>
+ <section class="side-panel"><div class="stats-row"><div class="stat stat-capacity"><span class="stat-icon" id="capacityIcon" aria-hidden="true"></span><i>水泡</i><b id="capacityStat">1</b></div><div class="stat stat-range"><span class="stat-icon" id="rangeIcon" aria-hidden="true"></span><i>水柱</i><b id="rangeStat">2</b></div><div class="stat stat-speed"><span class="stat-icon" id="speedIcon" aria-hidden="true"></span><i>速度</i><b id="speedStat">3.2</b></div></div><div class="equipment"><span class="mount-icon" id="mountIcon" aria-hidden="true"></span><div class="equip-body"><div class="growth-head"><strong id="speciesName">皮卡丘</strong><small id="growthText">成长 0 / 6</small></div><div class="growth-track" role="progressbar" aria-label="属性成长进度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="growthBar"><span id="growthFill"></span></div></div></div><div class="evolution-panel" id="evolutionPanel"><strong id="equipment" class="sr-only">坐骑：无</strong><small id="equipmentHint" class="sr-only">拾取后自动乘坐</small><p class="evolution-note sr-only" id="evolutionNote">能力累计提升 6 级后自动进化</p></div></section>
  <section class="roster-panel"><div class="side-title">玩家 <span id="teamLabel">个人战</span></div><p id="teamLegend" class="evolution-note" hidden></p><div id="roster" class="roster"></div></section>
- <details class="controls-guide"><summary>操作 <span>⌄</span></summary><div class="control-line"><span>移动</span><kbd>↑ ← ↓ →</kbd></div><div class="control-line"><span>放水泡</span><kbd>Space</kbd></div><div class="control-line"><span>暂停</span><kbd>Esc</kbd></div><div class="tip-card">水泡数量、水柱长度与速度累计提升 6 级后自动进化。粗亮水柱有伤害，散开的淡色水花可安全通过。组队时黄色、蓝色光环与昵称文字表示阵营；自己的昵称字号更大、文字描边更明显。增强道具拾取即生效，骑乘中不能换坐骑。小恐龙与人物同速；飞碟穿越障碍，但不能拾取任何道具。淘汰后，吃过的属性道具会散落，其他玩家可拾取。被困时，队友可碰触救援。<br><b>地形互动</b><br>紫色旋涡：走入后传送，危险出口不会传送。<br>绿色闪电：移速提升 30%，离开后持续 2 秒。<br>喷泉红框：1.8 秒预警后喷水，及时离开十字区域。<br>带黑色描边和菱形的摆件可以炸开；没有描边的建筑和树木不可破坏。</div></details>
+ <details class="controls-guide"><summary><span class="cg-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="9" rx="2.2" fill="#eaf4ea" stroke="#5b8c74" stroke-width="1.4"/><rect x="3" y="6.4" width="2.2" height="1.8" rx=".6" fill="#5b8c74"/><rect x="6.9" y="6.4" width="2.2" height="1.8" rx=".6" fill="#5b8c74"/><rect x="10.8" y="6.4" width="2.2" height="1.8" rx=".6" fill="#5b8c74"/><rect x="4.4" y="9.4" width="7.2" height="1.8" rx=".9" fill="#8fb59a"/></svg></span>操作 <span>⌄</span></summary><div class="control-line"><span class="cg-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.6l3 3.1H9.4V8H6.6V4.7H5z" fill="#4f7d68"/><path d="M8 14.4l3-3.1H9.4V8H6.6v3.3H5z" fill="#4f7d68"/><path d="M1.6 8l3.1-3V6.6H8v2.8H4.7V5z" fill="#4f7d68"/><path d="M14.4 8l-3.1-3V6.6H8v2.8h3.3V5z" fill="#4f7d68"/></svg></span><span class="cg-name">移动</span><kbd>↑ ← ↓ →</kbd></div><div class="control-line"><span class="cg-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="5.4" ry="4.6" fill="#cbeef0" stroke="#3f8f97" stroke-width="1.4"/><circle cx="5.6" cy="8.3" r="1" fill="#ffffff"/><circle cx="8" cy="7.4" r="1.1" fill="#ffffff"/><circle cx="10.4" cy="8.6" r=".9" fill="#ffffff"/></svg></span><span class="cg-name">放水泡</span><kbd>Space</kbd></div><div class="control-line"><span class="cg-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="4" y="2.6" width="2.6" height="10.8" rx="1.1" fill="#4f7d68"/><rect x="9.4" y="2.6" width="2.6" height="10.8" rx="1.1" fill="#4f7d68"/></svg></span><span class="cg-name">暂停</span><kbd>Esc</kbd></div><div class="tip-card">水泡数量、水柱长度与速度累计提升 6 级后自动进化。粗亮水柱有伤害，散开的淡色水花可安全通过。组队时黄色、蓝色光环与昵称文字表示阵营；自己的昵称字号更大、文字描边更明显。增强道具拾取即生效，骑乘中不能换坐骑。小恐龙与人物同速；飞碟穿越障碍，但不能拾取任何道具。淘汰后，吃过的属性道具会散落，其他玩家可拾取。被困时，队友可碰触救援。<br><b>地形互动</b><br>紫色旋涡：走入后传送，危险出口不会传送。<br>绿色闪电：移速提升 30%，离开后持续 2 秒。<br>喷泉红框：1.8 秒预警后喷水，及时离开十字区域。<br>带黑色描边和菱形的摆件可以炸开；没有描边的建筑和树木不可破坏。</div></details>
 </aside></div></main>
 <div id="pauseDialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden><div class="dialog"><span class="eyebrow">PAUSE</span><h2 id="pauseTitle">对战暂停</h2><p id="pauseNote">比赛和倒计时已暂停。准备好了就继续！</p><button id="resumeBtn" class="start">继续对战 · Esc</button><button id="restartBtn" class="secondary">重新开始</button><button id="menuBtn" class="secondary">返回大厅</button></div></div>
 <div id="resultDialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden><div class="dialog result-dialog"><span class="eyebrow">Q BUBBLE · MATCH RESULTS</span><div id="resultArt" class="result-art">★</div><h2 id="resultTitle">对战胜利！</h2><p id="resultText"></p><div class="leaderboard-heading"><b>本局排行榜</b><span id="rankRule"></span></div><div class="ranking-head"><span>名次 / 玩家</span><span>淘汰</span><span>放泡</span><span>存活</span></div><ol id="leaderboard" class="leaderboard" aria-label="本局排行榜"></ol><div class="result-stats"><div><b id="resultKills">0</b><small>淘汰对手</small></div><div><b id="resultBubbles">0</b><small>放置水泡</small></div><div><b id="resultTime">0:00</b><small>对战时间</small></div></div><button id="againBtn" class="start">再来一局</button><button id="resultMenuBtn" class="secondary">返回大厅</button></div></div>
@@ -194,22 +326,49 @@ const BUBBLE = (() => {
  const EVOLVE_LEVEL=6,WAVE_ACTIVE=.22,WAVE_FADE=.33,EVOLUTIONS=['雷丘','妙蛙花','水箭龟','喷火龙'];
  const TRAP_SECONDS=5,BOOST_SECONDS=2,ATTRIBUTES=['capacity','range','speed','power'];
  // Seeded symmetric neighborhoods keep equal opening space in all four quarters.
+ // 街区结构：六种可读的街道骨架，决定这张图"怎么打"。
+ const LAYOUTS=['十字街','四街坊','斜角巷','中央广场','双桥回廊','四角广场'];
  function town(seed){
   const random=rng((seed^0x6d2b79f5)>>>0),pick=n=>Math.floor(random()*n),tiles=Array(W*H).fill(0),decor=Array(W*H).fill('.');
   for(let i=0;i<4;i++)random();
-  const theme=pick(4),layout=pick(3),sx=pick(4),sy=pick(3),starts=[[sx,sy],[14-sx,12-sy],[14-sx,sy],[sx,12-sy]];
+  const theme=pick(4),layout=pick(6),sx=pick(4),sy=pick(3),starts=[[sx,sy],[14-sx,12-sy],[14-sx,sy],[sx,12-sy]];
   const mirror=(x,y)=>[...new Set([key(x,y),key(14-x,y),key(x,12-y),key(14-x,12-y)])];
-  const road=(x,y)=>layout===0?(Math.abs(x-7)<=1||y===6):layout===1?(x===3||x===11||y===3||y===9||x===7):((x+y)%6===0||x===7||y===6);
-  for(let y=1;y<=5;y+=2)for(let x=1;x<=5;x+=2)if(random()<.76&&!road(x,y))for(const k of mirror(x,y)){tiles[k]=1;decor[k]=random()<.55?'T':'H';}
-  for(let y=0;y<=6;y++)for(let x=0;x<=7;x++)if(!tiles[key(x,y)]&&random()<(road(x,y)?.22:.78))for(const k of mirror(x,y)){tiles[k]=2;decor[k]='c';}
+  const road=(x,y)=>{
+   switch(layout){
+    case 0:return Math.abs(x-7)<=1||y===6;
+    case 1:return x===3||x===11||y===3||y===9||x===7;
+    case 2:return (x+y)%6===0||x===7||y===6;
+    case 3:return x===2||x===12||y===2||y===10||(Math.abs(x-7)<=2&&Math.abs(y-6)<=1)||x===7||y===6;
+    case 4:return x===4||x===10||y===3||y===9||(y===6&&x>=4&&x<=10);
+    default:return Math.abs(x-7)<=2||y===6||(Math.abs(x-7)>=5&&Math.abs(y-6)>=3);
+   }
+  };
+  // 每张图的"性格"：广场图开阔、双桥图拥挤，可破坏物密度各不相同。
+  const density=layout===3?.96:layout===4?1.02:layout===5?.94:.98;
+  for(let y=1;y<=5;y+=2)for(let x=1;x<=5;x+=2)if(random()<.58&&!road(x,y))for(const k of mirror(x,y)){tiles[k]=1;decor[k]=random()<.55?'T':'H';}
+  // 泡泡堂式的资源分布：中心留开阔交战区，越靠近四角与边缘木箱越密（发育区）。
+  for(let y=0;y<=6;y++)for(let x=0;x<=7;x++){const k=key(x,y);if(tiles[k])continue;
+   const spread=Math.max(Math.abs(x-7)/7,Math.abs(y-6)/6),p=density*(.80+.28*spread)*(road(x,y)?.90:1);
+   if(random()<p)for(const m of mirror(x,y)){tiles[m]=2;decor[m]='c';}}
   const clear=(x,y)=>{if(x>=0&&y>=0&&x<W&&y<H){tiles[key(x,y)]=0;decor[key(x,y)]='.';}};
   // A 3×3 opening includes two exits and a turn outside one's first cross blast.
   for(const[x,y]of starts)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)clear(x+dx,y+dy);
-  const horizontal=random()<.5,portals=horizontal?[[3,6],[11,6]]:[[7,2],[7,10]],fountains=horizontal?[[7,3],[7,9]]:[[4,6],[10,6]],boosts=horizontal?[[7,1],[7,11]]:[[1,6],[13,6]];
+  // 出生通道：从每个出生点朝场地中心挖一条 3+3 的开放廊道（左右镜像），
+  // 保证第一泡永远有退路，四角也不会被木箱围成孤岛。
+  for(const[x,y]of starts){const dx=x<7?1:x>7?-1:0,dy=y<6?1:y>6?-1:0;let cx=x,cy=y;
+   const carve=(px,py)=>{for(const k of mirror(px,py)){tiles[k]=0;decor[k]='.';}};
+   for(let i=0;i<4;i++){cx+=dx;carve(cx,cy);}
+   for(let i=0;i<4;i++){cy+=dy;carve(cx,cy);}
+   carve(cx+dx,cy);}
+  // 传送门、喷泉、加速带的位置随结构走：广场图把喷泉摆在广场正中，双桥图摆在两座桥上。
+  const horizontal=random()<.5,fixed=layout>=3,axis=fixed?(layout===5?'h':'v'):(horizontal?'h':'v');
+  const portals=fixed?(layout===3?[[2,6],[12,6]]:layout===4?[[4,6],[10,6]]:[[3,6],[11,6]]):(horizontal?[[3,6],[11,6]]:[[7,2],[7,10]]);
+  const fountains=fixed?(layout===3?[[5,6],[9,6]]:layout===4?[[4,3],[10,9]]:[[7,2],[7,10]]):(horizontal?[[7,3],[7,9]]:[[4,6],[10,6]]);
+  const boosts=fixed?(layout===3?[[7,3],[7,9]]:layout===4?[[4,9],[10,3]]:[[1,6],[13,6]]):(horizontal?[[7,1],[7,11]]:[[1,6],[13,6]]);
   const features=[];
   for(const [x,y]of portals){for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)clear(x+dx,y+dy);features.push({type:'portal',x,y});}
   fountains.forEach(([x,y],i)=>{clear(x,y);for(const[dx,dy]of DIRS)clear(x+dx,y+dy);features.push({type:'fountain',x,y,phase:i*6});});
-  boosts.forEach(([x,y],i)=>{clear(x,y);features.push({type:'boost',x,y,dir:horizontal?(i?0:2):(i?3:1)});});
+  boosts.forEach(([x,y],i)=>{clear(x,y);features.push({type:'boost',x,y,dir:axis==='h'?(i?0:2):(i?3:1)});});
   // Shuffle seats, preserving a separate spacious quarter for every participant.
   for(let i=starts.length-1;i>0;i--){const j=pick(i+1);[starts[i],starts[j]]=[starts[j],starts[i]];}
   return{theme,layout,tiles,decor,features,starts};
@@ -434,7 +593,7 @@ const BUBBLE = (() => {
  }
  function pause(r){if(r.status!=='playing'&&r.status!=='countdown')return false;r.pausedFrom=r.status;r.status='paused';return true;}
  function resume(r){if(r.status==='paused'){r.status=r.pausedFrom;r.pausedFrom=null;}}
- return{W,H,DIRS,MAPS,ITEMS,CHARACTERS,DEFAULT_DROP_RATE,EVOLVE_LEVEL,WAVE_ACTIVE,WAVE_FADE,EVOLUTIONS,species,growth,waveActive,WAVE_RADIUS,waveSegments,waterContains,COLOR_NAMES,TRAP_SECONDS,BOOST_SECONDS,ATTRIBUTES,town,fountainState,fountainCells,terrainEffects,eliminate,standings,speed,capacity,range,give,create,step,place,move,fits,blastCells,detonate,applyWaves,contacts,danger,ai,outcome,pause,resume,tile};
+ return{W,H,DIRS,MAPS,LAYOUTS,ITEMS,CHARACTERS,DEFAULT_DROP_RATE,EVOLVE_LEVEL,WAVE_ACTIVE,WAVE_FADE,EVOLUTIONS,species,growth,waveActive,WAVE_RADIUS,waveSegments,waterContains,COLOR_NAMES,TRAP_SECONDS,BOOST_SECONDS,ATTRIBUTES,town,fountainState,fountainCells,terrainEffects,eliminate,standings,speed,capacity,range,give,create,step,place,move,fits,blastCells,detonate,applyWaves,contacts,danger,ai,outcome,pause,resume,tile};
 })();
 
 
@@ -452,7 +611,7 @@ const BUBBLE_ONLINE=(()=>{
  const coords=o=>o&&num(o.x,-.3,14.3)&&num(o.y,-.3,12.3);
  function stateOK(s){
   if(!s||!['solo','team'].includes(s.mode)||!int(s.difficulty,0,2)||!int(s.seq,1,1e9)||s.map!==0||!int(s.dropRate,0,100)||!num(s.time,0,181)||!num(s.remaining,0,180)||!num(s.countdown,0,4)||!['countdown','playing','finished'].includes(s.status))return false;
-  if(!int(s.theme,0,3)||!int(s.layout,0,2)||!Array.isArray(s.features)||s.features.length!==6)return false;
+  if(!int(s.theme,0,3)||!int(s.layout,0,5)||!Array.isArray(s.features)||s.features.length!==6)return false;
    const seenFeatures=new Set();for(const f of s.features){if(!f||!int(f.x,1,13)||!int(f.y,1,11)||seenFeatures.has(f.y*15+f.x)||!['portal','boost','fountain'].includes(f.type))return false;seenFeatures.add(f.y*15+f.x);if(f.type==='boost'&&!int(f.dir,0,3)||f.type==='fountain'&&![0,6].includes(f.phase))return false;}if(['portal','boost','fountain'].some(type=>s.features.filter(f=>f.type===type).length!==2))return false;
    if(!Array.isArray(s.tiles)||s.tiles.length!==195||!s.tiles.every(x=>int(x,0,2))||!Array.isArray(s.decor)||s.decor.length!==195||!s.decor.every(x=>['.','c','H','T'].includes(x)))return false;
   if(!Array.isArray(s.actors)||s.actors.length!==4||!s.actors.every((a,i)=>coords(a)&&a.id===i&&typeof a.bot==='boolean'&&(s.mode==='team'?int(a.team,0,1):a.team===i)&&typeof a.participated==='boolean'&&(a.eliminatedAt===null||num(a.eliminatedAt,0,s.time))&&(!a.participated?a.state==='dead'&&a.eliminatedAt===null:true)&&(a.state==='dead'||a.eliminatedAt===null)&&int(a.skin,0,3)&&int(a.color,0,5)&&int(a.dir,0,3)&&int(a.team,0,3)&&typeof a.name==='string'&&a.name.length<=12&&['alive','trapped','dead'].includes(a.state)&&['trapped','invuln','steps','speed','capacity','range','placed','kills','rescues'].every(k=>num(a[k],0,1e6))&&typeof a.evolved==='boolean'&&a.evolved===(BUBBLE.growth(a)>=BUBBLE.EVOLVE_LEVEL)&&['experience','skillCooldown','stun','stunKind','controlGuard'].every(k=>!Object.hasOwn(a,k))&&num(a.terrainBoost,0,BUBBLE.BOOST_SECONDS)&&num(a.portalCooldown,0,1.1)&&int(a.portalLock,-1,194)&&a.collected&&BUBBLE.ATTRIBUTES.every(k=>int(a.collected[k],0,195))&&Object.values(a.collected).reduce((n,v)=>n+v,0)<=195&&Object.keys(a.collected).length===4&&[null,'turtle','owl','saucer'].includes(a.mount)&&['inventory','shield','boost','jump','kick','glove'].every(k=>!Object.hasOwn(a,k))))return false;
@@ -567,12 +726,12 @@ const BUBBLE_ONLINE=(()=>{
 <script id="bubble-art">
 'use strict';
 const BUBBLE_ART=(()=>{
- const CHARACTER_SCALE=.8,S=60,DEPTH=.78,SY=S*DEPTH,WIDTH=948,HEIGHT=740,OX=24,OY=90,colors=[['#fa547a','#b62b57','#ffe0bc'],['#32aaff','#2263bc','#ffe0bc'],['#24c894','#16896c','#ffe0bc'],['#ffc83d','#c48719','#ffe0bc'],['#a177ed','#6343b3','#ffe0bc'],['#ff9346','#c45b30','#ffe0bc']],names=['皮卡丘','妙蛙种子','杰尼龟','小火龙'],roles=['长耳红脸颊 · 闪电尾巴','青绿斑纹 · 背上种子','蓝色水龟 · 栗色龟壳','橘色小龙 · 尾焰随行'];
+ const CHARACTER_SCALE=1.16,S=60,DEPTH=.78,SY=S*DEPTH,WIDTH=948,HEIGHT=740,OX=24,OY=90,colors=[['#fa547a','#b62b57','#ffe0bc'],['#32aaff','#2263bc','#ffe0bc'],['#24c894','#16896c','#ffe0bc'],['#ffc83d','#c48719','#ffe0bc'],['#a177ed','#6343b3','#ffe0bc'],['#ff9346','#c45b30','#ffe0bc']],names=['皮卡丘','妙蛙种子','杰尼龟','小火龙'],roles=['长耳红脸颊 · 闪电尾巴','青绿斑纹 · 背上种子','蓝色水龟 · 栗色龟壳','橘色小龙 · 尾焰随行'];
  const VIEW_BOUNDS={side:40,top:82,bottom:32},BOARD_WIDTH=15*S+2*(VIEW_BOUNDS.side-.28*S),BOARD_HEIGHT=13*S+VIEW_BOUNDS.top+VIEW_BOUNDS.bottom-.56*S;
  const O='#3f526c';
  const identityIndex=(a,mode)=>mode==='team'?(a.team===0?3:1):null;
- const identityTint=(a,mode)=>mode==='team'?(a.team===0?'#f5c542':'#368eff'):'#d7e4e7';
- const identityText=(a,mode)=>identityTint(a,mode);
+ const identityTint=(a,mode)=>mode==='team'?(a.team===0?'#f5c542':'#368eff'):'#ffd77a';
+ const identityText=(a,mode)=>mode==='team'?identityTint(a,mode):'#ffeaa6';
  function shape(c,tag,attrs,fill,stroke,lw=1){c.svg.push('<'+tag+' '+attrs+' fill="'+(fill||'none')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="'+lw+'"':'')+' stroke-linecap="round" stroke-linejoin="round"/>');}
 
  function round(c,x,y,w,h,r,fill,stroke=null,lw=1){if(Array.isArray(c.svg))return shape(c,'rect',`x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"`,fill,stroke,lw);c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke();}}
@@ -761,6 +920,8 @@ const BUBBLE_ART=(()=>{
    pikaFace(c,true,false,blink,trapped);artEnd(c);
   }else{
    if(!back)pikaPart(c,'tail',0,stride*.8,1,1,0,15);
+   // 背身时尾巴不该消失：闪电尾是皮卡丘最好认的轮廓，从背后也要露出来。
+   else pikaPart(c,'tail',5,stride*.8,1,1,0,15);
    pikaPart(c,'leftFoot',-run*1.5,-run*10-Math.max(0,swing)*2,1,1,-10,24);
    pikaPart(c,'rightFoot',run*1.5,-run*10-Math.max(0,-swing)*2,1,1,10,24);
    pikaPart(c,'body',0,run*1,1,1-run*.27,0,6);
@@ -885,6 +1046,8 @@ const BUBBLE_ART=(()=>{
    if(n===2&&!back)starterShell(c,side?-6:0,1+run*3,side?.85+run*.4:1,.97-run*.2,side);
    artGroup(c,side?-1:0,2+run*3,(side?.48:.1)*crouch+1,1-crouch*.3);
    contour(c,[['M',-8,-16],['C',-12,-10,-17,-1,-16,9],['C',-15,20,-7,23,1,23],['C',12,24,18,17,17,8],['C',16,-2,12,-12,8,-16],['Z']],starterPaint(c,n,-3,0,25),ink,.38);
+   // 背身时补上脊线（小火龙）和两侧的小手，别让背面只剩一块纯色。
+   if(back&&n===3){contour(c,[['M',2,-14],['C',-2,-4,-2,10,2,20]],null,'#c9723a',1.1);contour(c,[['M',-6,-11],['C',-10,-6,-12,2,-11,10]],null,'#e79a52',.8);contour(c,[['M',10,-11],['C',14,-6,16,2,15,10]],null,'#e79a52',.8);for(const d of[-1,1])starterPaw(c,n,d*15,9,false,true);}
    if(!back){
     artGroup(c,side?5:0,0,side?.67:1,1);
     contour(c,[['M',-7,-9],['C',-10,-5,-13,4,-12,11],['C',-11,21,12,23,13,11],['C',14,3,10,-6,7,-10],['C',3,-12,-3,-12,-7,-9],['Z']],shade(c,-3,1,24,'#fff5d0','#f4dfac','#d5b875'),n===2?'#b79f70':null,.4);
@@ -958,7 +1121,11 @@ const BUBBLE_ART=(()=>{
  }
  function evolvedCreature(c,n,dir,phase,run,trapped,blink){artGroup(c,0,0,dir===3?-1:1,1);[raichu,venusaur,blastoise,charizard][n](c,dir===1||dir===3,dir===0,phase,trapped?0:run,trapped,blink);artEnd(c);}
 
- function hero(c,n,color,dir=2,walk=0,trapped=false,blink=false,run=0,phase=0,evolved=false){if(evolved)evolvedCreature(c,n,dir,phase,run,trapped,blink);else{artGroup(c,0,1,1,.95);creature(c,n,colors[color%6]||colors[0],dir,phase,run,trapped,blink);artEnd(c);}}
+ function hero(c,n,color,dir=2,walk=0,trapped=false,blink=false,run=0,phase=0,evolved=false, live=0){
+  // 站立时轻微呼吸起伏（以脚为支点缩放，不挪动落地位置），跑动时完全交给步态。
+  const base=evolved?1:.95, calm=!trapped&&run<=.12&&live>0, s=base*(1+(calm?Math.sin(live*2.25)*.014:0)), dy=24*(1-s);
+  if(evolved){artGroup(c,0,dy,1,s);evolvedCreature(c,n,dir,phase,run,trapped,blink);artEnd(c);}
+  else{artGroup(c,0,1+dy,1,s);creature(c,n,colors[color%6]||colors[0],dir,phase,run,trapped,blink);artEnd(c);}}
  function portrait(n,color=null,evolved=false){const c={svg:[],defs:[]};softShadow(c,0,26,18,3);ellipse(c,0,27,15,2,(color===3?'#f5c542':color===1?'#368eff':'#d7e4e7')+'aa');hero(c,n,color,2,0,false,false,0,0,evolved);const prefix='look'+n+'c'+color+'e'+Number(evolved)+'_';return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(evolved?'-58 -78 116 110':'-46 -74 92 104')+'" aria-hidden="true"><defs>'+c.defs.join('')+'</defs>'+c.svg.join('')+'</svg>').replace(/id="([^"]+)"/g,(_,id)=>'id="'+prefix+id+'"').replace(/url\(#([^)]+)\)/g,(_,id)=>'url(#'+prefix+id+')');}
  const iconPaths={"capacity": "<circle cx=\"28\" cy=\"29\" r=\"19\" fill=\"#31ccf9\" stroke=\"#155ba8\" stroke-width=\"3\"/><path d=\"M14 24Q17 13 29 14\" fill=\"none\" stroke=\"white\" stroke-width=\"5\" stroke-linecap=\"round\"/>", "range": "<path d=\"M22 7H35V21Q46 27 43 41Q40 51 26 48Q11 45 14 32Q14 25 22 21Z\" fill=\"#58b6ef\" stroke=\"#214d83\" stroke-width=\"2\"/><path d=\"M18 32H40V40Q28 52 17 40Z\" fill=\"#fa6269\"/><path d=\"M22 7H35V14H22Z\" fill=\"#e8d59a\"/><path d=\"M22 23L19 31\" stroke=\"white\" stroke-width=\"3\"/>", "speed": "<path d=\"M14 10L32 13L29 29Q46 28 47 39L45 46H10L8 38Z\" fill=\"#fb6264\" stroke=\"#793c60\" stroke-width=\"2\"/><path d=\"M10 40H46L44 48H10Z\" fill=\"#fff1d1\" stroke=\"#793c60\" stroke-width=\"2\"/><path d=\"M18 26L29 28M16 32L26 34\" stroke=\"white\" stroke-width=\"3\"/>", "power": "<path d=\"M22 7H35V21Q46 27 43 41Q40 51 26 48Q11 45 14 32Q14 25 22 21Z\" fill=\"#ff8b99\" stroke=\"#b85475\" stroke-width=\"2\"/><path d=\"M22 7H35V14H22Z\" fill=\"#f5dca0\"/><path d=\"M22 23L19 31\" stroke=\"white\" stroke-width=\"3\"/><path d=\"M28 29V41M22 35H34\" stroke=\"#fff8cb\" stroke-width=\"3\"/>"};
 
@@ -1070,19 +1237,47 @@ const BUBBLE_ART=(()=>{
   const phase=reduced?Math.PI/2:a.steps*10,walk=reduced?0:Math.sin(phase)*p.amount;
   return{amount:p.amount,run:!a.mount&&a.state==='alive'?p.amount:0,phase,walk};
  }
- function mascot(c,a,t,reduced=false,status='playing',self=false,teamMode=false){if(a.state==='dead')return;const pose=motionPose(c,a,t,reduced,status),x=(a.x+.5)*S,y=(a.y+.5)*SY-5,walk=pose.walk,bob=reduced?0:Math.abs(walk)*1.3,feet=y+23;
+ // 被困水泡：折射光、上升的小气泡和一圈剩余时间弧，替代原来一层半透明蓝圆。
+ function trapBubble(c,x,y,r,t,pct){
+  const wob=Math.sin(t*3.4)*r*.018,alpha=.30;
+  c.save();
+  const g=c.createRadialGradient(x-r*.34,y-r*.42,r*.06,x,y,r*1.02);
+  g.addColorStop(0,'#e8feff');g.addColorStop(.34,'#8fe8f8');g.addColorStop(.66,'#43c6ec');g.addColorStop(.88,'#1f96d8');g.addColorStop(1,'#1268b4');
+  c.globalAlpha=alpha;c.beginPath();c.arc(x,y,r+wob,0,Math.PI*2);c.fillStyle=g;c.fill();
+  c.globalAlpha=1;c.lineWidth=r*.070;c.strokeStyle='#ffffffdd';c.stroke();
+  c.beginPath();c.arc(x-r*.1,y-r*.06,r*.74,3.5,4.66);c.strokeStyle='#fbffff';c.lineWidth=r*.11;c.stroke();
+  c.beginPath();c.arc(x,y,r*.55,5.2,5.9);c.strokeStyle='#c9f7ff99';c.lineWidth=r*.07;c.stroke();
+  for(let i=0;i<3;i++){const k=(t*.55+i/3)%1;c.globalAlpha=.5*(1-k);ellipse(c,x+Math.sin(t*2.1+i*2.2)*r*.34,y+r*.62-k*r*1.15,r*.065+k*1.6,r*.065+k*1.6,'#efffff');}
+  c.globalAlpha=1;c.restore();
+  const a0=-Math.PI/2,span=Math.PI*2*Math.max(0,Math.min(1,pct));
+  c.save();c.lineWidth=4;c.strokeStyle='#ffe27a';c.beginPath();c.arc(x,y,r+3,a0,a0+span);c.stroke();c.restore();
+ }
+ function mascot(c,a,t,reduced=false,status='playing',self=false,teamMode=false,put=0){
+  if(a.state==='dead')return;const pose=motionPose(c,a,t,reduced,status),x=(a.x+.5)*S,y=(a.y+.5)*SY-5,walk=pose.walk,bob=reduced?0:Math.abs(walk)*1.9+put*6,feet=y+23;
   // Scale the complete actor about its ground contact, including mount and trap.
   // Name tags remain at the normal font size and track the smaller silhouette.
   c.save();c.translate(x,feet);c.scale(CHARACTER_SCALE,CHARACTER_SCALE);c.translate(-x,-feet);
   c.save();c.translate(x,y);softShadow(c,0,23,a.skin===1?25:20+(a.skin===0?pose.run*6:0),5);const tint=identityTint(a,teamMode?'team':'solo'),pulse=self&&!reduced&&status==='playing'?Math.sin(t*3)*1.2:0;
-  ellipse(c,0,23,29+pulse,11+pulse*.3,tint+'55','#263e56',5);
-  ellipse(c,0,23,29+pulse,11+pulse*.3,null,tint,3.5);
-  if(self)ellipse(c,0,23,34+pulse,14+pulse*.3,null,'#fffbea',2.4);
+  // 脚下只留一圈很细的阵营光环：不再画成一块"盘子"，让角色自己立起来。
+  ellipse(c,0,23,29+pulse,10.5+pulse*.25,null,'#ffffff66',1.4);
+  ellipse(c,0,23,29+pulse,10.5+pulse*.25,null,tint+'dd',2.3);
+  if(self)ellipse(c,0,23,34+pulse,12.6+pulse*.25,null,'#fffbea',2.6);
   if(a.invuln>0&&!reduced)c.globalAlpha=.65+Math.sin(t*30)*.25;
   const blink=!reduced&&(t+a.id*.7)%4.8<.12;
-  if(a.mount)mountedHero(c,a,reduced?0:t,walk,blink,bob);
-  else{c.translate(0,-bob);hero(c,a.skin,a.color,a.dir,walk,a.state==='trapped',blink,pose.run,pose.phase,a.evolved);}c.restore();
-  if(a.state==='trapped')water(c,x,y-19,47,.50);c.restore();
+  // 跑动扬尘：往身后甩两粒，配合上下颠簸把"在跑"这件事讲清楚。
+  if(!reduced&&pose.run>.22&&!a.mount&&a.state==='alive'){
+   const back=a.dir===1?-1:a.dir===3?1:0,vert=a.dir===0?1:a.dir===2?-1:0;
+   c.save();c.globalAlpha=.14+.16*Math.abs(walk);
+   for(let i=0;i<2;i++)ellipse(c,back*(9+i*7)-vert*2,22+vert*(4-i*3),5.5+i*2,2.2+i*.7,'#fff8e8');
+   c.restore();
+  }
+  c.save();c.translate(0,-bob);
+  const sq=reduced?0:Math.min(.30,Math.abs(walk)*.09*pose.run+put*.17);
+  if(sq>0){c.translate(0,23);c.scale(1+sq*.55,1-sq);c.translate(0,-23);}
+  if(a.mount)mountedHero(c,a,reduced?0:t,walk,blink,0);
+  else hero(c,a.skin,a.color,a.dir,walk,a.state==='trapped',blink,pose.run,pose.phase,a.evolved,reduced?0:t);
+  c.restore();c.restore();c.restore();
+  if(a.state==='trapped')trapBubble(c,x,y-20,40*CHARACTER_SCALE,t,a.trapped/BUBBLE.TRAP_SECONDS);
  }
  // Square ground cells; raised props retain their illustrated top and side faces.
  const themes=[
@@ -1092,7 +1287,14 @@ const BUBBLE_ART=(()=>{
   {name:'莓果糖街',turf:'#8772a0',edge:'#64527e',ground:['#a185b1','#b094bf'],road:['#ceb1c8','#dec3d2'],seam:'#aa89ae',mark:'#fff1c5',leaf:['#ffcede','#e28db9','#a25599'],roof:['#d87da5','#6eb9c8'],roofDark:['#974e88','#468195'],walls:['#fff0d4','#e2bac9','#b08aac'],paper:'#fff3e8',hud:'#ecd0dc',low:'#cfb6d4'}
  ];
  const palette=r=>themes[r.theme]||themes[0];
- function townRoad(layout,x,y){x=Math.min(x,14-x);y=Math.min(y,12-y);return layout===1?(x===3||y===3||x===7):layout===2?((x+y)%6===0||x===7||y===6):(Math.abs(x-7)<=1||y===6);}
+ function townRoad(layout,x,y){switch(layout){
+  case 0:return Math.abs(x-7)<=1||y===6;
+  case 1:return x===3||x===11||y===3||y===9||x===7;
+  case 2:return (x+y)%6===0||x===7||y===6;
+  case 3:return x===2||x===12||y===2||y===10||(Math.abs(x-7)<=2&&Math.abs(y-6)<=1)||x===7||y===6;
+  case 4:return x===4||x===10||y===3||y===9||(y===6&&x>=4&&x<=10);
+  default:return Math.abs(x-7)<=2||y===6||(Math.abs(x-7)>=5&&Math.abs(y-6)>=3);
+ }}
  function ground(c,r){const p=palette(r);for(let y=0;y<13;y++)for(let x=0;x<15;x++){
   const px=x*S,py=y*S,road=townRoad(r.layout,x,y);c.fillStyle=(road?p.road:p.ground)[(x+y)%2];c.fillRect(px,py,S,S);
   line(c,[[px,py+59],[px+59,py+59],[px+59,py]],p.seam,.8);
@@ -1128,9 +1330,11 @@ const BUBBLE_ART=(()=>{
  ];
  function breakableOutline(c,theme,variant){
   const path=theme===2?breakableContours[2][variant===0?0:1]:(breakableContours[theme]||breakableContours[0]);
-  contour(c,path,null,'#111111',3.2);
+  contour(c,path,null,'#2a2431',2.3);
  }
  function breakable(c,r,x,y){const p=palette(r),v=(x*7+y*11+r.layout)%3;
+  // 可破坏物统一加暖色底环与描边：与坚固建筑一眼分开，避免同色系混在一起
+  c.save();c.globalAlpha=.42;ellipse(c,30,40,27,8,'#e8a85433',null,0);round(c,4,2,53,49,12,null,'#e0a044',1.8);c.restore();
   breakableOutline(c,r.theme,v);
   if(r.theme===0){
    box(c,7,39,44,17,16,'#ffe1a0','#c59354','#8b683e');for(let n=0;n<4;n++)line(c,[[12+n*10,25],[12+n*10,37]],'#f7d898',2);
@@ -1161,6 +1365,8 @@ const BUBBLE_ART=(()=>{
   line(c,[[x+2,y-h+1],[x+w-1,y-h+1],[x+w+3,y-h+dy+1]],'#ffffff90',1.4);
  }
  function block(c,r,x,y){const k=y*15+x,kind=r.tiles[k];c.save();c.translate(x*S,y*SY);softShadow(c,32,36,25,7);
+     // 块体缩到 89%，格子之间留出一道缝：满屏方块才不会糊成墙，格子边界也更清楚。
+     c.save();c.translate(30,23);c.scale(.89,.89);c.translate(-30,-23);
      const p=palette(r);if(kind===2){breakable(c,r,x,y);
 }else if(r.decor[k]==='T'){
    box(c,9,40,40,18,8,'#e4e6d1','#bccab3','#8fa696');
@@ -1179,14 +1385,26 @@ const BUBBLE_ART=(()=>{
    line(c,[[5,11],[18,-14],[47,-14]],coral?'#ffdcc0':'#c0dcdb',2);
    for(let n=0;n<3;n++)line(c,[[22+n*9,-12],[13+n*11,10]],dark,.9);
    round(c,37,-25,7,13,2,dark);poly(c,[[37,-25],[40,-28],[47,-28],[44,-25]],roof);
-  }c.restore();
+  }c.restore();c.restore();
  }
  function waves(c,r,t){for(const w of r.waves){c.save();c.globalAlpha=Math.min(1,w.life/.13);
+  // 起爆瞬间的白闪：先来一帧高光再铺开十字水柱，命中更有“炸开”的冲击感
+  const born=Math.min(1,Math.max(0,w.life-(BUBBLE.WAVE_ACTIVE+BUBBLE.WAVE_FADE-.13))/.13);
+  if(born>0&&BUBBLE.waveActive(w))for(const[x,y]of w.cells)ellipse(c,(x+.5)*S,(y+.5)*S,24+20*(1-born),9+7*(1-born),'rgba(255,255,255,'+(0.6*born).toFixed(2)+')');
   if(!BUBBLE.waveActive(w)){const fade=w.life/BUBBLE.WAVE_FADE,spread=(1-fade)*9;c.globalAlpha=fade*.48;for(const[x,y]of w.cells){const px=(x+.5)*S,py=(y+.5)*S;ellipse(c,px,py,17+spread,5+spread*.25,null,'#e5fbff',1.4);for(let n=0;n<3;n++)ellipse(c,px+(n-1)*(12+spread),py+(n%2?6:-5),2,1.6,'#b5eff5');}c.restore();continue;}
   const lines=BUBBLE.waveSegments(w).map(([ax,ay,bx,by])=>[[(ax+.5)*S,(ay+.5)*S],[(bx+.5)*S,(by+.5)*S]]);
   for(const[color,width]of [['#1478d6',BUBBLE.WAVE_RADIUS*2*S],['#40dcf8',37],['#a2f8ff',18]])for(const p of lines)line(c,p,color,width);
   for(const[x,y]of w.cells){const px=(x+.5)*S,py=(y+.5)*S;line(c,[[px-9,py-6],[px-3,py-9],[px+5,py-5],[px+11,py-7]],'#efffff',3);ellipse(c,px-9,py+9,2,3,'#e4ffff');}c.restore();}}
- function bomb(c,b,t,reduced){let x=(b.x+.5)*S,y=(b.y+.5)*SY;ellipse(c,x,y+17,23,7,'#144c693b');water(c,x,y-1,24+(reduced?0:Math.sin(t*(b.fuse<.65?19:6)+b.id)*1.3));poly(c,[[x-4,y+22],[x+4,y+22],[x+5,y+27],[x-5,y+27]],'#459deb','#1c539d',1);}
+ function bomb(c,r,b,t,reduced){let x=(b.x+.5)*S,y=(b.y+.5)*SY;
+  // 危险预告：引信过半后，沿着即将被水柱覆盖的格子描出闪烁的警示环，方便提前躲位
+  if(!reduced&&b.fuse<.95){const pulse=.42+.34*Math.sin(t*14+b.id*2);c.save();c.globalAlpha=pulse;
+   const cells=[[b.x,b.y]];for(const[dx,dy]of [[0,-1],[1,0],[0,1],[-1,0]])for(let n=1;n<=b.range;n++){const gx=b.x+dx*n,gy=b.y+dy*n;if(gx<0||gy<0||gx>=15||gy>=13||r.tiles[gy*15+gx]===1)break;cells.push([gx,gy]);if(r.tiles[gy*15+gx]===2)break;}
+   for(const[gx,gy]of cells){const cx=(gx+.5)*S,cy=(gy+.5)*SY;round(c,cx-24,cy-10,48,20,9,'#ff3b2e22','#ff5038',2.6);round(c,cx-18,cy-6,36,12,6,null,'#ffd9c2',1);}
+   c.restore();}
+  ellipse(c,x,y+18,26,8,'#144c693b');water(c,x,y-1,27+(reduced?0:Math.sin(t*(b.fuse<.65?19:6)+b.id)*1.4));
+  poly(c,[[x-4,y+24],[x+4,y+24],[x+5,y+29],[x-5,y+29]],'#459deb','#1c539d',1);
+  if(!reduced&&b.fuse<1.35){const s=(1.35-b.fuse);ellipse(c,x+9,y-24-s,2.6+s*2.2,2.6+s*2.2,'#ffe9a3');ellipse(c,x+9,y-24-s,5+s*3,5+s*3,null,'#ffb45e',1.6);}
+ }
  // Fit the entire board with one cell size on both axes. SY only describes
  // the sprites' local drawing coordinates, never the screen-space grid ratio.
  function arenaWidth(h){const edge=Math.min(6,h*.012);return (h-2*edge)*BOARD_WIDTH/BOARD_HEIGHT+2*edge;}
@@ -1199,16 +1417,52 @@ const BUBBLE_ART=(()=>{
   return{scale,x:(w-15*cell)/2,y:(h-(13*S+top+bottom)*scale)/2+top*scale,cellW:cell,cellH:cell,edge};
  }
  function worldSprite(c,v,x,y,paint){c.save();c.translate(v.x+x*v.cellW,v.y+y*v.cellH);c.scale(v.scale,v.scale);c.translate(-x*S,-y*SY);paint();c.restore();}
-  function drawEvolutionEffects(c,r,v,t,reduced){for(const f of r.effects||[]){const left=f.life/f.total,progress=1-left,x=v.x+(f.x+.5)*v.cellW,y=v.y+(f.y+.5)*v.cellH,[dx,dy]=BUBBLE.DIRS[f.dir];c.save();c.translate(x,y);c.scale(v.scale,v.scale);c.globalAlpha=Math.min(1,left*3);
-  if(f.kind==='evolve'){ellipse(c,0,12,28+progress*18,12+progress*7,null,'#ffeaae',3);for(let k=0;k<8;k++){const angle=k*Math.PI/4+(reduced?0:progress),xx=Math.cos(angle)*(28+progress*18),yy=-25+Math.sin(angle)*32;poly(c,[[xx,yy-5],[xx+2,yy-1],[xx+5,yy],[xx+2,yy+1],[xx,yy+5],[xx-2,yy+1],[xx-5,yy],[xx-2,yy-1]],'#fff2af');}}
+  // 进化是一局里唯一值得"定格"的瞬间：分两层画，光柱与聚光在角色身后，冲击环与星屑在身前，
+  // 这样角色本体不被洗白，仍然看得清是谁进化了。
+  function drawEvolutionEffects(c,r,v,t,reduced,stage='front'){for(const f of r.effects||[]){const left=f.life/f.total,progress=1-left,x=v.x+(f.x+.5)*v.cellW,y=v.y+(f.y+.5)*v.cellH,fade=Math.min(1,left*2.8);
+  if(stage==='back'){
+   if(!reduced&&progress<.5){const w=Number(c.canvas?.width)||0,h=Number(c.canvas?.height)||0,k=1-progress/.5;
+    c.save();
+    const warm=c.createRadialGradient(x,y,6,x,y,Math.max(w,h)*.6);
+    warm.addColorStop(0,'rgba(255,247,205,'+(.42*k).toFixed(3)+')');warm.addColorStop(.4,'rgba(255,214,110,'+(.20*k).toFixed(3)+')');warm.addColorStop(1,'rgba(255,200,90,0)');
+    c.fillStyle=warm;c.fillRect(0,0,w,h);
+    const shade=c.createRadialGradient(x,y,Math.max(10,h*.35),x,y,Math.max(w,h)*.78);
+    shade.addColorStop(0,'rgba(20,14,2,0)');shade.addColorStop(1,'rgba(16,10,2,'+(.3*k).toFixed(3)+')');
+    c.fillStyle=shade;c.fillRect(0,0,w,h);c.restore();}
+   if(f.kind!=='evolve')continue;
+   c.save();c.translate(x,y);c.scale(v.scale,v.scale);c.globalAlpha=fade;
+   const pool=c.createRadialGradient(0,26,2,0,26,54+progress*24);
+   pool.addColorStop(0,'rgba(255,255,238,.85)');pool.addColorStop(.45,'rgba(255,226,132,.42)');pool.addColorStop(1,'rgba(255,200,84,0)');
+   c.save();c.globalCompositeOperation='lighter';ellipse(c,0,26,54+progress*24,(54+progress*24)*.42,pool);c.restore();
+   const beam=17*(1-progress*.45),bh=150;
+   const glow=c.createLinearGradient(0,-bh,0,26);
+   glow.addColorStop(0,'rgba(255,214,96,0)');glow.addColorStop(.3,'rgba(255,206,74,.62)');glow.addColorStop(.75,'rgba(255,196,60,.34)');glow.addColorStop(1,'rgba(255,190,50,.14)');
+   c.save();c.globalCompositeOperation='lighter';round(c,-beam*1.25,-bh,beam*2.5,bh+22,beam*.45,glow);c.restore();
+   const core=c.createLinearGradient(0,-bh+34,0,22);
+   core.addColorStop(0,'rgba(255,255,255,0)');core.addColorStop(.22,'rgba(255,254,240,.70)');core.addColorStop(.62,'rgba(255,248,214,.48)');core.addColorStop(1,'rgba(255,240,176,.3)');
+   round(c,-beam*.5,-bh+34,beam,bh-beam*.5,beam*.45,core);
+   // 顶冠：光柱上方迸开的小扇形
+   c.save();c.globalCompositeOperation='lighter';
+   for(let k=0;k<5;k++){const ang=-Math.PI/2+(k-2)*.34,rad=52+progress*30,lw=2.4;
+    c.strokeStyle='rgba(255,232,150,'+(.55*fade).toFixed(3)+')';c.lineWidth=lw;c.beginPath();c.moveTo(Math.cos(ang)*(rad*.42),-bh+46+Math.sin(ang)*(rad*.42));c.lineTo(Math.cos(ang)*rad,-bh+46+Math.sin(ang)*rad);c.stroke();}
+   c.restore();
+   c.restore();continue;
+  }
+  c.save();c.translate(x,y);c.scale(v.scale,v.scale);c.globalAlpha=fade;
+  if(f.kind==='evolve'){
+   const grow=progress<.2?progress/.2*.6+.4:1-(progress-.2)*.3;
+   ellipse(c,0,26,32+grow*58,(32+grow*58)*.34,null,'rgba(255,193,60,.9)',4);
+   ellipse(c,0,26,20+grow*38,(20+grow*38)*.34,null,'rgba(255,255,255,.85)',2);
+   for(let k=0;k<12;k++){const ang=k*Math.PI/6+(reduced?0:progress*1.9),rad=24+progress*70,px=Math.cos(ang)*rad,py=-4+Math.sin(ang)*rad*.6,sz=1+(1-progress)*.8;
+    poly(c,[[px,py-7*sz],[px+2.4*sz,py-1.8*sz],[px+7*sz,py],[px+2.4*sz,py+1.8*sz],[px,py+7*sz],[px-2.4*sz,py+1.8*sz],[px-7*sz,py],[px-2.4*sz,py-1.8*sz]],'#fffbe0');}
+  }else{ellipse(c,0,12,28+progress*18,12+progress*7,null,'#ffeaae',3);}
   c.restore();}}
 
  // Rounded, outlined nicknames are painted above the world without label panels.
  const nicknameFont=size=>'900 '+size+'px "YouYuan","幼圆","Arial Rounded MT Bold","Microsoft YaHei",sans-serif';
  function nickname(c,label,x,y,size,tint,self=false){
   c.save();c.globalAlpha=1;c.font=nicknameFont(size);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineCap='round';
-  c.strokeStyle='#18333d';c.lineWidth=self?6:3.4;c.strokeText(label,x,y);
-  if(self){c.strokeStyle='#fffdf2';c.lineWidth=3.4;c.strokeText(label,x,y);}
+  c.strokeStyle='#14303b';c.lineWidth=self?5.2:3.6;c.strokeText(label,x,y);
   c.fillStyle=tint;c.fillText(label,x,y);c.restore();
  }
  function playerLabels(c,r,v,width,height,localId,watchId){
@@ -1243,13 +1497,26 @@ const BUBBLE_ART=(()=>{
   }
  }
 
- function draw(c,r,t,particles=[],reduced=false,watchId=null,localId=0){const width=Number(c.canvas?.width)||WIDTH,height=Number(c.canvas?.height)||HEIGHT,v=viewport(width,height);c.clearRect(0,0,width,height);c.imageSmoothingEnabled=true;
+ function draw(c,r,t,particles=[],reduced=false,watchId=null,localId=0,shake=0){const width=Number(c.canvas?.width)||WIDTH,height=Number(c.canvas?.height)||HEIGHT,v=viewport(width,height);c.clearRect(0,0,width,height);c.imageSmoothingEnabled=true;
   // A continuous turf edge replaces the floating board and its wide empty margins.
   const p=palette(r);c.fillStyle=p.turf;c.fillRect(0,0,width,height);
   round(c,v.x-3,Math.max(0,v.y-7),15*v.cellW+6,13*v.cellH+10,3,p.edge);
+  const sx=reduced||!shake?0:Math.sin(t*97)*shake*v.cellW*.085,sy=reduced||!shake?0:Math.cos(t*131)*shake*v.cellH*.07;
+  c.save();if(sx||sy)c.translate(sx,sy);
   c.save();c.translate(v.x,v.y);c.scale(v.cellW/S,v.cellH/S);ground(c,r);groundFeatures(c,r,t,reduced);waves(c,r,reduced?0:t);c.restore();
   const target=r.actors.find(a=>a.id===watchId&&a.state!=='dead');
   if(target){const x=v.x+(target.x+.5)*v.cellW,y=v.y+(target.y+.5)*v.cellH+16*v.scale;ellipse(c,x,y,27*v.scale,12*v.scale,'#c9fff533','#effff5',2*v.scale);}
+  // 出局瞬间：在消失的格子留一圈扩散的水环，补上"被泡泡挤爆"的那一下。
+  for(const a of r.actors){
+   if(a.state!=='dead'||a.eliminatedAt==null)continue;const age=r.time-a.eliminatedAt;
+   if(!(age>=0)||age>.52)continue;const k=age/.52,px=v.x+(a.x+.5)*v.cellW,py=v.y+(a.y+.5)*v.cellH;
+   c.save();c.globalAlpha=(1-k)*.9;
+   ellipse(c,px,py,24*v.scale+k*56*v.scale,9*v.scale+k*23*v.scale,null,'#ffffff',3.2*v.scale);
+   ellipse(c,px,py,15*v.scale+k*32*v.scale,6*v.scale+k*13*v.scale,'#9fe9ff55',null,0);
+   for(let i=0;i<5;i++){const ang=i*1.26+.4,rad=22*v.scale+k*40*v.scale;ellipse(c,px+Math.cos(ang)*rad,py+Math.sin(ang)*rad*.42,3.2*v.scale+k*2,3.2*v.scale+k*2,'#e8fdff');}
+   c.restore();
+  }
+  drawEvolutionEffects(c,r,v,t,reduced,'back');
   const drawables=[];
   for(let y=0;y<13;y++)for(let x=0;x<15;x++)if(r.tiles[y*15+x])drawables.push({depth:y+.25,draw:()=>worldSprite(c,v,x+.5,y+.5,()=>block(c,r,x,y))});
   for(const i of r.items)if(i.wait<=0||i.spilled)drawables.push({depth:i.y,draw:()=>worldSprite(c,v,i.x+.5,i.y+.5,()=>{
@@ -1257,11 +1524,12 @@ const BUBBLE_ART=(()=>{
    if(i.spilled)ellipse(c,x,y+19,25,9,'#fff3bccc','#fffbe0',1.5);
    item(c,i.type,x,y,reduced?0:t);
   })});
-  for(const b of r.bombs)drawables.push({depth:b.y+.12,draw:()=>worldSprite(c,v,b.x+.5,b.y+.5,()=>bomb(c,b,t,reduced))});
-  for(const a of r.actors)drawables.push({depth:a.y+.3,draw:()=>worldSprite(c,v,a.x+.5,a.y+.5,()=>mascot(c,a,t,reduced,r.status,a.id===localId,r.mode==='team'))});
+  for(const b of r.bombs)drawables.push({depth:b.y+.12,draw:()=>worldSprite(c,v,b.x+.5,b.y+.5,()=>bomb(c,r,b,t,reduced))});
+  const putAge={};for(const b of r.bombs){const age=2.4-b.fuse;if(age>=0&&age<.26)putAge[b.owner]=1-age/.26;}
+  for(const a of r.actors)drawables.push({depth:a.y+.3,draw:()=>worldSprite(c,v,a.x+.5,a.y+.5,()=>mascot(c,a,t,reduced,r.status,a.id===localId,r.mode==='team',putAge[a.id]||0))});
   drawables.sort((a,b)=>a.depth-b.depth).forEach(o=>o.draw());drawEvolutionEffects(c,r,v,t,reduced);
   for(const p of particles){c.save();c.globalAlpha=Math.max(0,p.life/p.total);ellipse(c,v.x+p.x/S*v.cellW,v.y+p.y/SY*v.cellH,p.size*v.scale,p.size*v.scale,p.color);c.restore();}
-  playerLabels(c,r,v,width,height,localId,watchId);
+  playerLabels(c,r,v,width,height,localId,watchId);c.restore();
  }
 
  return{draw,portrait,icon,item,themes,names,roles,colors,identityIndex,identityTint,identityText,hero,mount,mountedHero,motionPose,CHARACTER_SCALE,WIDTH,HEIGHT,S,SY,DEPTH,OX,OY,viewport,arenaWidth};
@@ -1278,9 +1546,9 @@ const BUBBLE_ART=(()=>{
  if(!ctx){$('fatal').hidden=false;$('startBtn').disabled=true;return;}
   for(const suffix of [''])for(const type of ['capacity','range','speed'])$(type+'Icon'+suffix).innerHTML=BUBBLE_ART.icon(type);
   const names=BUBBLE_ART.names;let prefs={mode:'solo',team:0,map:0,skin:0,name:'泡泡玩家',difficulty:1,dropRate:BUBBLE.DEFAULT_DROP_RATE,sound:false};
- try{const v=JSON.parse(localStorage.getItem('bubble.day.options')||'{}');if(v&&typeof v==='object'){prefs.mode=v.mode==='team'?'team':'solo';for(const k of ['map','difficulty'])if(Number.isInteger(v[k])&&v[k]>=0&&v[k]<({map:1,difficulty:3}[k]))prefs[k]=v[k];prefs.skin=Number.isInteger(v.skin)&&v.skin>=0&&v.skin<4?v.skin:0;prefs.name=BUBBLE_ONLINE.profile({name:v.name}).name;prefs.dropRate=Number.isInteger(v.dropRate)&&v.dropRate>=0&&v.dropRate<=100?v.dropRate:BUBBLE.DEFAULT_DROP_RATE;prefs.team=v.team===1?1:0;prefs.sound=v.sound===true;}}catch{}
+ try{const v=JSON.parse(localStorage.getItem('bubble.day.options')||'{}');if(v&&typeof v==='object'){prefs.mode=v.mode==='team'?'team':'solo';for(const k of ['map','difficulty'])if(Number.isInteger(v[k])&&v[k]>=0&&v[k]<({map:1,difficulty:3}[k]))prefs[k]=v[k];prefs.skin=Number.isInteger(v.skin)&&v.skin>=0&&v.skin<4?v.skin:0;prefs.name=BUBBLE_ONLINE.profile({name:v.name}).name;prefs.team=v.team===1?1:0;prefs.sound=v.sound===true;}}catch{}
  const save=()=>{try{localStorage.setItem('bubble.day.options',JSON.stringify(prefs));}catch{}};
- let race=null,last=0,accumulator=0,clock=0,noticeLife=0,round=0,handledResult=false,watchId=null,wasSpectating=false,particles=[],audio=null,master=null,focusBefore=null;
+ let race=null,last=0,accumulator=0,clock=0,noticeLife=0,round=0,handledResult=false,watchId=null,wasSpectating=false,particles=[],audio=null,master=null,focusBefore=null,shake=0;
  const net={session:null,peers:new Map(),sig:null,code:'',epoch:0,busy:false,view:'host',cancel:null,stop:null};
  const online=()=>!!net.session?.inMatch,localId=()=>online()?(net.session.you??0):0,localActor=()=>race?.actors[localId()];
  const portraitFor=(a,mode=race?.mode??prefs.mode)=>BUBBLE_ART.portrait(a.skin,BUBBLE_ART.identityIndex(a,mode),a.evolved);
@@ -1301,18 +1569,14 @@ const BUBBLE_ART=(()=>{
  names.forEach((n,i)=>{const b=document.createElement('button');b.className='character';b.dataset.skin=String(i);b.setAttribute('aria-label',n);b.innerHTML=BUBBLE_ART.portrait(i)+'<span>'+n+'</span>';b.onclick=()=>{prefs.skin=i;configure();syncProfile();};$('characters').append(b);});
  $('playerName').value=prefs.name;$('playerName').addEventListener('change',()=>{prefs.name=BUBBLE_ONLINE.profile({name:$('playerName').value}).name;$('playerName').value=prefs.name;save();syncProfile();});
  for(const [data,k]of [['mode','mode'],['diff','difficulty']])document.querySelectorAll('[data-'+data+']').forEach(b=>b.onclick=()=>{if(b.disabled)return;const value=k==='mode'?b.dataset[data]:Number(b.dataset[data]),session=net.session;if(session){session.setup(0,session.options.dropRate,k==='mode'?value:session.options.mode,k==='difficulty'?value:session.options.difficulty);}else prefs[k]=value;roomUI();});
- function paintDropRate(id,value){$(id+'Value').textContent=value+'%';$(id).style.setProperty('--drop-fill',value+'%');$(id).setAttribute('aria-valuetext',value+'%');}
- for(const id of ['roomDropRate']){
-  $(id).addEventListener('input',()=>{if($(id).disabled)return;const value=Number($(id).value);if(Number.isInteger(value)&&value>=0&&value<=100)paintDropRate(id,value);});
-  $(id).addEventListener('change',()=>{if($(id).disabled)return;const value=Number($(id).value);if(Number.isInteger(value)&&value>=0&&value<=100){if(net.session)net.session.setup(0,value);else prefs.dropRate=value;}roomUI();});
- }
+ 
  document.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const team=Number(b.dataset.team);if(net.session)net.session.setTeam(team);else prefs.team=team;roomUI();});
  function clearInput(){net.session?.clearInput();keys.clear();touch.clear();plants.fill(false);document.querySelectorAll('.dpad button').forEach(b=>b.classList.remove('active'));}
  function showNotice(text,life=2){$('notice').textContent=text;$('notice').hidden=false;noticeLife=life;}
- function start(){if(net.session)return;audioReady();round++;const r=BUBBLE.create({...prefs,seed:(Date.now()+round*977)>>>0});const seats=BUBBLE_ONLINE.roster([{...roomProfile(),team:prefs.team,ready:true},null,null,null],prefs.mode);r.actors.forEach((a,i)=>Object.assign(a,seats[i]));enterGame(r);}
- function enterGame(r){race=r;const theme=BUBBLE_ART.themes[r.theme];for(const[k,v]of Object.entries({'--town-bg':theme.turf,'--hud-edge':theme.edge,'--hud-paper':theme.paper,'--town-hud':theme.hud,'--town-low':theme.low}))document.body.style.setProperty(k,v);$('townTheme').textContent=theme.name+' · 随机街巷';clearInput();particles=[];clock=0;last=0;accumulator=0;handledResult=false;watchId=null;wasSpectating=false;$('menu').hidden=true;$('game').hidden=false;$('pauseDialog').hidden=$('resultDialog').hidden=$('roomDialog').hidden=true;$('pauseBtn').hidden=false;document.body.classList.add('playing');$('mapTitle').textContent=BUBBLE.MAPS[r.map].name;$('arenaLabel').textContent=online()?'ONLINE / '+net.session.players.filter(Boolean).length+' PLAYERS':'Q BUBBLE';$('modeTitle').textContent=(r.mode==='team'?'阵营对战 · 黄队 vs 蓝队':'自由混战 · 各自为战');$('teamLabel').textContent=r.mode==='team'?(localActor().team===0?'你在黄队':'你在蓝队'):'自由混战';$('teamLegend').hidden=r.mode!=='team';$('teamLegend').textContent='黄 / 蓝色表示阵营 · 大号昵称是你';$('restartBtn').hidden=online();$('pauseTitle').textContent=online()?'暂离一下':'对战暂停';$('pauseNote').textContent=online()?'联机对战仍在继续，暂离时角色停止移动。回来后可继续操作。':'比赛和倒计时已暂停。准备好了就继续！';$('resumeBtn').textContent=online()?'继续操作 · Esc':'继续对战 · Esc';$('menuBtn').textContent=$('resultMenuBtn').textContent=online()?'退出房间':'返回大厅';$('againBtn').textContent=online()?(net.session.role==='host'?'返回房间，再来一局':'等待房主返回房间'):'再来一局';$('againBtn').disabled=online()&&net.session.role!=='host';$('roster').replaceChildren();
+ function start(){if(net.session)return;audioReady();round++;shake=0;const r=BUBBLE.create({...prefs,seed:(Date.now()+round*977)>>>0});const seats=BUBBLE_ONLINE.roster([{...roomProfile(),team:prefs.team,ready:true},null,null,null],prefs.mode);r.actors.forEach((a,i)=>Object.assign(a,seats[i]));enterGame(r);}
+ function enterGame(r){race=r;const theme=BUBBLE_ART.themes[r.theme];for(const[k,v]of Object.entries({'--town-bg':theme.turf,'--hud-edge':theme.edge,'--hud-paper':theme.paper,'--town-hud':theme.hud,'--town-low':theme.low}))document.body.style.setProperty(k,v);$('townTheme').textContent=theme.name+' · '+(BUBBLE.LAYOUTS[r.layout]||'随机街巷');clearInput();particles=[];clock=0;last=0;accumulator=0;handledResult=false;watchId=null;wasSpectating=false;$('menu').hidden=true;$('game').hidden=false;$('pauseDialog').hidden=$('resultDialog').hidden=$('roomDialog').hidden=true;$('pauseBtn').hidden=false;document.body.classList.add('playing');$('mapTitle').textContent=BUBBLE.MAPS[r.map].name;$('arenaLabel').textContent=online()?'ONLINE / '+net.session.players.filter(Boolean).length+' PLAYERS':'Q BUBBLE';$('modeTitle').textContent=(r.mode==='team'?'阵营对战 · 黄队 vs 蓝队':'自由混战 · 各自为战');$('teamLabel').textContent=r.mode==='team'?(localActor().team===0?'你在黄队':'你在蓝队'):'自由混战';$('teamLegend').hidden=r.mode!=='team';$('teamLegend').textContent='黄 / 蓝色表示阵营 · 大号昵称是你';$('restartBtn').hidden=online();$('pauseTitle').textContent=online()?'暂离一下':'对战暂停';$('pauseNote').textContent=online()?'联机对战仍在继续，暂离时角色停止移动。回来后可继续操作。':'比赛和倒计时已暂停。准备好了就继续！';$('resumeBtn').textContent=online()?'继续操作 · Esc':'继续对战 · Esc';$('menuBtn').textContent=$('resultMenuBtn').textContent=online()?'退出房间':'返回大厅';$('againBtn').textContent=online()?(net.session.role==='host'?'返回房间，再来一局':'等待房主返回房间'):'再来一局';$('againBtn').disabled=online()&&net.session.role!=='host';$('roster').replaceChildren();
   for(const a of r.actors){const row=document.createElement('div');row.className='player-row'+(a.id===localId()?' you':'');row.id='player'+a.id;if(r.mode==='team'){row.style.borderLeft='4px solid '+(a.team===0?'#f5c542':'#368eff');}const avatar=document.createElement('span');avatar.className='avatar';avatar.id='rosterAvatar'+a.id;avatar.innerHTML=portraitFor(a,r.mode);const info=document.createElement('div'),label=document.createElement('strong'),state=document.createElement('small');label.textContent=(a.id===localId()?'你 · ':'')+a.name;state.id='state'+a.id;state.textContent='整装待发';if(r.mode==='team'){label.style.color=a.team===0?'#795617':'#246291';}if(r.mode==='team')label.textContent=(a.team===0?'黄队 · ':'蓝队 · ')+(a.id===localId()?'你 · ':'')+a.name;info.append(label,state);row.append(avatar,info);$('roster').append(row);}
-  showNotice('方向键移动 · 空格放泡 · 能力提升 6 级自动进化',4.2);resizeArena();updateHUD();BUBBLE_ART.draw(ctx,race,0,[],motion.matches,null,localId());$('pauseBtn').focus({preventScroll:true});
+  showNotice('空格放泡 · 水柱命中对手会把他困住，走过去碰一下即淘汰；自己被困 5 秒出局',4.2);resizeArena();updateHUD();BUBBLE_ART.draw(ctx,race,0,[],motion.matches,null,localId());$('pauseBtn').focus({preventScroll:true});
  }
  function pause(){if(!race||race.status==='finished')return;if(!online()&&!BUBBLE.pause(race))return;clearInput();accumulator=0;focusBefore=document.activeElement;$('pauseDialog').hidden=false;$('resumeBtn').focus();if(audio)audio.suspend().catch(()=>{});}
  function resume(){if(!race||(!online()&&race.status!=='paused'))return;if(!online())BUBBLE.resume(race);clearInput();last=0;accumulator=0;$('pauseDialog').hidden=true;audioReady();(focusBefore||$('pauseBtn')).focus({preventScroll:true});}
@@ -1343,7 +1607,7 @@ const BUBBLE_ART=(()=>{
   $('touchBubble').disabled=watching;$('statPlayer').textContent=watching?'观战':'你';$('timer').textContent=timeLabel(race.remaining);$('aliveCount').textContent=String(race.actors.filter(p=>p.state!=='dead').length);
   const stats=(a,suffix='')=>{evolutionHUD(a,suffix,watching&&suffix==='');$('capacityStat'+suffix).textContent=BUBBLE.capacity(a);$('rangeStat'+suffix).textContent=BUBBLE.range(a);$('speedStat'+suffix).textContent=BUBBLE.speed(a).toFixed(1);$('equipment'+suffix).textContent='坐骑：'+(a.mount?BUBBLE.ITEMS[a.mount].name:'无');$('equipmentHint'+suffix).textContent=a.mount==='saucer'?'飞行中 · 无法拾取道具':a.mount?'骑乘中 · 不可换乘':'拾取后自动乘坐';const slot=$('mountIcon'+suffix),mount=a.mount||'none';if(slot.dataset.mount!==mount){slot.dataset.mount=mount;slot.innerHTML=a.mount?BUBBLE_ART.icon(a.mount):'<svg viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="35" rx="19" ry="9" fill="#e5ecd8" stroke="#98b6a0" stroke-width="2" stroke-dasharray="4 4"/><path d="M23 26q5-8 10 0m-5-6v14" fill="none" stroke="#78998a" stroke-width="3" stroke-linecap="round"/></svg>'; }};stats(watched||localActor());
   $('announcer').textContent=race.status==='countdown'?String(Math.max(1,Math.ceil(race.countdown))):race.status==='playing'&&race.time<.65?'开始！':'';
-  for(const p of race.actors){const row=$('player'+p.id);if(!row)continue;const avatar=$('rosterAvatar'+p.id),form=p.skin+':'+p.evolved;if(avatar&&avatar.dataset.form!==form){avatar.dataset.form=form;avatar.innerHTML=portraitFor(p);}row.classList.toggle('watching',watching&&p.id===watchId);row.classList.toggle('dead',p.state==='dead');row.classList.toggle('trapped',p.state==='trapped');$('state'+p.id).textContent=p.state==='dead'?'已淘汰':p.state==='trapped'?'被困 '+Math.ceil(p.trapped)+' 秒':race.status==='countdown'?'准备中':p.evolved?BUBBLE.EVOLUTIONS[p.skin]:p.bot?'电脑':'对战中';}}
+  for(const p of race.actors){const row=$('player'+p.id);if(!row)continue;const avatar=$('rosterAvatar'+p.id),form=p.skin+':'+p.evolved;if(avatar&&avatar.dataset.form!==form){avatar.dataset.form=form;avatar.innerHTML=portraitFor(p);}row.classList.toggle('watching',watching&&p.id===watchId);row.classList.toggle('dead',p.state==='dead');row.classList.toggle('trapped',p.state==='trapped');$('state'+p.id).textContent=p.state==='dead'?'已淘汰':p.state==='trapped'?(race.mode==='team'?(p.id===localId()?'被困 '+p.trapped.toFixed(1)+'s · 队友可救':'被困 '+p.trapped.toFixed(1)+'s · 快去救'):'被困 '+p.trapped.toFixed(1)+'s · 将出局'):race.status==='countdown'?'准备中':p.evolved?BUBBLE.EVOLUTIONS[p.skin]:p.bot?'电脑':'对战中';}}
  function feedback(events=race.events){for(const e of events){if(e.type==='evolve'){note(523,.16);note(784,.2,.12);if(e.id===localId())showNotice('能力成长达标 · 已进化为 '+BUBBLE.species(race.actors[e.id])+'！',3);}if(e.type==='portal'){note(980,.12);if(e.id===localId())showNotice('旋涡穿行 · 已到达另一端',1.4);}if(e.type==='fountain')note(360,.13);if(e.type==='place')note(620,.10);if(e.type==='burst')note(235,.16);if(e.type==='pickup'){if(e.id===localId()&&!events.some(event=>event.type==='evolve'&&event.id===e.id))showNotice(BUBBLE.ITEMS[e.item].name+' · '+BUBBLE.ITEMS[e.item].desc);note(880,.12);}if(e.type==='trap'){if(e.id===localId())showNotice('你'+'被困住了！躲开对手'+(race.mode==='team'?'，靠近队友求救':'，倒计时结束会被淘汰'),2.6);note(410,.2);}if(e.type==='rescue'){if(e.id===localId())showNotice('队友救援成功！',1.8);note(740,.13);}if(e.type==='out'&&e.id!==localId())showNotice(race.actors[e.id].name+' 被淘汰了',1.5);if(e.type==='dismount'&&e.id===localId())showNotice('坐骑挡住了水柱，已解除乘坐',1.5);if(e.type==='go')note(740,.18);
    if(!motion.matches&&['burst','crate','out','pickup'].includes(e.type)){const n=e.type==='burst'?12:8;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,s=28+(i%4)*20;particles.push({x:(e.x+.5)*BUBBLE_ART.S,y:(e.y+.5)*BUBBLE_ART.SY-8,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,life:.6,total:.6,size:e.type==='out'?4+i%2:2+i%2,color:e.type==='crate'?'#e5b67d':e.type==='pickup'?'#ffec9f':'#c3f4ff',kind:e.type});}if(particles.length>240)particles.splice(0,particles.length-240);}}
  }
@@ -1365,7 +1629,7 @@ const BUBBLE_ART=(()=>{
  document.querySelectorAll('.dpad button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(!race||race.status!=='playing'||spectating())return;b.setPointerCapture(e.pointerId);touch.set(e.pointerId,{dir:Number(b.dataset.dir),stamp:performance.now()});b.classList.add('active');});const end=e=>{touch.delete(e.pointerId);b.classList.remove('active');};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);b.addEventListener('lostpointercapture',end);});
 
   $('touchBubble').addEventListener('pointerdown',e=>{e.preventDefault();if(race?.status==='playing'&&!spectating())plants[0]=true;});$('startBtn').onclick=$('restartBtn').onclick=start;$('againBtn').onclick=()=>{if(online())net.session.back();else start();};$('resumeBtn').onclick=resume;$('pauseBtn').onclick=pause;$('menuBtn').onclick=$('resultMenuBtn').onclick=()=>{stopNet();menu();roomUI();};$('brandHome').onclick=e=>{e.preventDefault();if(race)pause();};$('soundBtn').onclick=toggleSound;
- function frame(now){const dt=last?Math.min(.1,Math.max(0,(now-last)/1000)):0;last=now;if(race){if(online()||race.status!=='paused'&&race.status!=='finished'){clock+=dt;if(!online()){accumulator+=dt;let steps=0;while(accumulator>=1/120&&steps++<12){BUBBLE.step(race,1/120,[{dir:dirFor(0),plant:plants[0]}]);plants.fill(false);feedback();accumulator-=1/120;}}for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;}particles=particles.filter(p=>p.life>0);noticeLife-=dt;if(noticeLife<=0)$('notice').hidden=true;updateHUD();if(race.status==='finished')result();}BUBBLE_ART.draw(ctx,online()?net.session.sample():race,clock,particles,motion.matches,spectating()?watchId:null,localId());}requestAnimationFrame(frame);}
+ function frame(now){const dt=last?Math.min(.1,Math.max(0,(now-last)/1000)):0;last=now;if(race){if(online()||race.status!=='paused'&&race.status!=='finished'){clock+=dt;if(!online()){accumulator+=dt;let steps=0;while(accumulator>=1/120&&steps++<12){BUBBLE.step(race,1/120,[{dir:dirFor(0),plant:plants[0]}]);plants.fill(false);feedback();accumulator-=1/120;}}for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;}particles=particles.filter(p=>p.life>0);noticeLife-=dt;if(noticeLife<=0)$('notice').hidden=true;updateHUD();if(race.status==='finished')result();}BUBBLE_ART.draw(ctx,online()?net.session.sample():race,clock,particles,motion.matches,spectating()?watchId:null,localId(),shake);shake=Math.max(0,shake-dt*4.5*Math.max(.35,shake));}requestAnimationFrame(frame);}
 const SIG_BROKERS = ['ntfy:https://ntfy.sh', 'wss://0.peerjs.com/peerjs'];
 const sigName = url => url.startsWith('ntfy:') ? 'ntfy' : url.endsWith('/peerjs') && url !== 'wss://0.peerjs.com/peerjs' ? '局域网' : url.includes('peerjs') ? 'PeerJS' : url.includes('emqx') ? 'EMQX' : url.includes('hivemq') ? 'HiveMQ' : url.includes('mosquitto') ? 'Mosquitto' : url;
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // 去掉容易看错的 0 O 1 I L
@@ -1522,8 +1786,7 @@ function openSignal(topics, onMsg, brokers = SIG_BROKERS) {
   $('teamChooser').hidden=mode!=='team';$('teamHint').textContent=mode==='team'?'每队两席，AI 自动补齐':'';
   document.querySelectorAll('[data-team]').forEach(b=>{const team=Number(b.dataset.team),count=players.filter(p=>p?.team===team).length;b.setAttribute('aria-pressed',String((me?.team??prefs.team)===team));b.disabled=locked||guest&&!joined||!!s&&count>=2&&me?.team!==team;b.textContent=(team===0?'黄队':'蓝队')+(count>=2?' · 已满':'');});
   for(const field of ['mode','diff'])document.querySelectorAll('[data-'+field+']').forEach(b=>b.disabled=locked||guest);
-  const rate=s?.options.dropRate??prefs.dropRate;$('roomDropRate').value=String(rate);$('roomDropRate').disabled=locked||guest;paintDropRate('roomDropRate',rate);$('roomDropHint').textContent=guest?'由房主设置':'房主设置';
-  $('hostRoomBtn').disabled=!!s||net.busy;$('joinRoomBtn').disabled=!!s||net.busy;
+    $('hostRoomBtn').disabled=!!s||net.busy;$('joinRoomBtn').disabled=!!s||net.busy;
   $('copyRoomCode').disabled=!net.code||net.busy||!joined;$('copyRoomLink').disabled=$('copyRoomCode').disabled||!/^https?:$/.test(location.protocol);$('roomSignal').disabled=!!s;$('connectRoomBtn').disabled=net.busy;$('roomCodeIn').disabled=net.busy;$('playerName').disabled=locked;$('lobbyStatus').hidden=true;
   for(const field of ['skin'])document.querySelectorAll('[data-'+field+']').forEach(b=>b.disabled=locked);
   $('roomSeats').replaceChildren();
